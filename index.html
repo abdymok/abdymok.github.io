@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="white">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,6 +21,17 @@
 <meta name="twitter:image" content="https://abdymok.github.io/monowheeler.png">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff">
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem("ukraine-at-war-theme");
+    if (saved === "auto") document.documentElement.removeAttribute("data-theme");
+    else if (saved === "white" || saved === "black") document.documentElement.dataset.theme = saved;
+    const dark = saved === "black" || (saved === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#111110" : "#ffffff");
+  } catch (_) {}
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23111' stroke-width='3.5' stroke-linecap='square'%3E%3Cpath d='M3 32H45M7.5 32V26M18 32V26M28.5 32V26M39 32V14'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -166,7 +177,7 @@
 
   <main>
     <figure class="emblem">
-      <img src="monowheeler.png" width="1743" height="902" fetchpriority="high" decoding="async" alt="Pen drawing of a runner between two electric unicycle riders on the Dnipro bank, with the Kyiv skyline behind them.">
+      <img src="/monowheeler.png" width="1743" height="902" fetchpriority="high" decoding="async" alt="Pen drawing of a runner between two electric unicycle riders on the Dnipro bank, with the Kyiv skyline behind them.">
     </figure>
 
     <div class="grid">
@@ -205,6 +216,13 @@
             </a>
           </li>
           <li>
+            <a href="/audio_archive/#s0">
+              <svg class="nav-icon" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><circle cx="22" cy="25" r="16"/><circle cx="22" cy="25" r="11"/><circle cx="22" cy="25" r="3"/><path d="M34 8 L40 14 L30 24"/><path d="M27.5 26.5 L30 24"/></svg>
+              <span><span class="label">Audio archive</span><span class="desc">A record of days, in nine spoken parts</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
             <a href="/bibliography/">
               <svg class="nav-icon" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><rect x="9" y="5" width="30" height="38"/><path d="M14 14h6M24 14h10M14 23h6M24 23h10M14 32h6M24 32h10"/><path d="M24 17.5h7M24 26.5h7M24 35.5h7"/></svg>
               <span><span class="label">Bibliography</span><span class="desc">An annotated guide to the ukraine@war archive.</span></span>
@@ -220,8 +238,8 @@
     <div class="footer-left">
       <span>Kyiv</span>
       <div class="theme-switch" role="group" aria-label="Colour theme">
-        <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
-        <button type="button" data-theme-choice="white" aria-pressed="false">White</button>
+        <button type="button" data-theme-choice="auto" aria-pressed="false">Auto</button>
+        <button type="button" data-theme-choice="white" aria-pressed="true">White</button>
         <button type="button" data-theme-choice="black" aria-pressed="false">Black</button>
       </div>
     </div>
@@ -243,7 +261,7 @@
     current = choice;
     if (choice === "auto") {
       delete root.dataset.theme;
-      try { localStorage.removeItem(key); } catch (_) {}
+      try { localStorage.setItem(key, choice); } catch (_) {}
     } else {
       root.dataset.theme = choice;
       try { localStorage.setItem(key, choice); } catch (_) {}
@@ -257,10 +275,10 @@
       meta.removeAttribute("media");
     });
   };
-  let current = "auto";
+  let current = "white";
   try {
     const saved = localStorage.getItem(key);
-    if (saved === "white" || saved === "black") current = saved;
+    if (saved === "auto" || saved === "white" || saved === "black") current = saved;
   } catch (_) {}
   buttons.forEach(button => button.addEventListener("click", () => setTheme(button.dataset.themeChoice)));
   setTheme(current);
