@@ -346,6 +346,7 @@ footer a { padding: 10px 0 10px 12px; }
 .reel{position:fixed;inset:0;z-index:50;background:#000;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;outline:0}
 .reel.on{opacity:1;visibility:visible;transition:opacity .25s}
 body:has(.reel.on) .orbit{--play:paused}
+.reel-close{position:absolute;top:16px;right:16px;z-index:2;padding:10px 14px;border:1px solid #fff;border-radius:999px;background:#111;color:#fff;font:14px var(--sans);cursor:pointer}
 .reel video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
 .reel video::-webkit-media-controls,.reel video::-webkit-media-controls-panel,.reel video::-webkit-media-controls-overlay-play-button,.reel video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0}
 </style>
@@ -375,11 +376,14 @@ body:has(.reel.on) .orbit{--play:paused}
 
 <main>
 <h1 class="sr">abdymok · collection</h1>
+<h1 class="sr">abdymok · collection</h1>
 <div class="orbit" id="orbit">
+<button class="pause" type="button" aria-pressed="false">Pause motion</button>
   <svg class="dial" id="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
   <div class="track" aria-hidden="true"></div>
-  <div class="ring">
-    <i class="spoke" style="--a:0deg" aria-hidden="true"></i>
+  <nav class="ring" aria-label="Collection">
+<ul class="orbit-list">
+    <span class="spoke" style="--a:0deg" aria-hidden="true"></span>
     <i class="spoke" style="--a:45deg" aria-hidden="true"></i>
     <i class="spoke" style="--a:90deg" aria-hidden="true"></i>
     <i class="spoke" style="--a:135deg" aria-hidden="true"></i>
@@ -388,61 +392,62 @@ body:has(.reel.on) .orbit{--play:paused}
     <i class="spoke" style="--a:270deg" aria-hidden="true"></i>
     <i class="spoke" style="--a:315deg" aria-hidden="true"></i>
 
-    <div class="node" style="--a:0deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/mural/balcony/" data-caption="a view from the city, not above it." aria-label="balcony">
+    <li class="node" style="--a:0deg"><div class="unspin"><div class="upright">
+      <a class="item" href="/mural/balcony/" data-caption="a view from the city, not above it.">
         <span class="art"><img src="/orbit-icons/balcony-inner.svg" alt=""></span>
-        <span class="sr">a view from the city, not above it.</span>
+        <span class="sr">Balcony: a view from the city, not above it.</span>
       </a>
-    </div></div></div>
+    </div></div></li>
 
     <div class="node" style="--a:45deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/dnipro/" data-caption="somewhere behind the mist is the city." aria-label="dnipro">
+      <a class="item" href="/40/dnipro/" data-caption="somewhere behind the mist is the city.">
         <span class="art"><img src="/orbit-icons/dnipro-inner.svg" alt=""></span>
-        <span class="sr">somewhere behind the mist is the city.</span>
+        <span class="sr">Dnipro: somewhere behind the mist is the city.</span>
       </a>
-    </div></div></div>
+    </div></div></li>
 
     <div class="node" style="--a:90deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/" data-caption="the forty-box archive." aria-label="40">
+      <a class="item" href="/40/" data-caption="the forty-box archive.">
         <span class="art"><img src="/orbit-icons/40-inner.svg" alt=""></span>
-        <span class="sr">the forty-box archive.</span>
+        <span class="sr">Forty-box archive: the forty-box archive.</span>
       </a>
-    </div></div></div>
+    </div></div></li>
 
     <div class="node" style="--a:135deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/mural/" data-caption="the living wall." aria-label="67">
+      <a class="item" href="/mural/" data-caption="the living wall.">
         <span class="art"><img src="/orbit-icons/67-inner.svg" alt=""></span>
-        <span class="sr">the living wall.</span>
+        <span class="sr">Mural archive: the living wall.</span>
       </a>
-    </div></div></div>
+    </div></div></li>
 
     <div class="node" style="--a:180deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/21_squares/" data-caption="a small number with a longer story." aria-label="20">
+      <a class="item" href="/21_squares/" data-caption="a small number with a longer story.">
         <span class="art"><img src="/orbit-icons/20-inner.svg" alt=""></span>
-        <span class="sr">a small number with a longer story.</span>
+        <span class="sr">21 Squares: a small number with a longer story.</span>
       </a>
-    </div></div></div>
+    </div></div></li>
 
     <div class="node" style="--a:225deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/audio_archive/" data-caption="a record of days, read aloud." aria-label="audio archive">
+      <a class="item" href="/audio_archive/" data-caption="a record of days, read aloud.">
         <span class="art"><img src="/orbit-icons/record-inner.svg" alt=""></span>
-        <span class="sr">a record of days, read aloud.</span>
+        <span class="sr">Audio archive: a record of days, read aloud.</span>
       </a>
-    </div></div></div>
+    </div></div></li>
 
     <div class="node" style="--a:315deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/articles/critical-infrastructure-damage.html" data-caption="a running record of damage to critical infrastructure." aria-label="chronology">
+      <a class="item" href="/40/articles/critical-infrastructure-damage.html" data-caption="a running record of damage to critical infrastructure.">
         <span class="art"><img src="/orbit-icons/chronology-inner.svg" alt=""></span>
-        <span class="sr">a running record of damage to critical infrastructure.</span>
+        <span class="sr">Chronology: a running record of damage to critical infrastructure.</span>
       </a>
-    </div></div></div>
+    </div></div></li>
     <div class="node" style="--a:270deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/running.html" data-reel data-caption="kyiv · dnipro" aria-label="monowheelers">
+      <a class="item" href="/40/running.html" data-reel data-caption="kyiv · dnipro">
         <span class="art"><img src="/orbit-icons/monowheelers-inner.svg" alt=""></span>
-        <span class="sr">kyiv · dnipro</span>
+        <span class="sr">Monowheelers: Kyiv and Dnipro.</span>
       </a>
-    </div></div></div>
-  </div>
+    </div></div></li>
+</ul>
+</nav>
 
   <div class="hub" aria-hidden="false">
     <svg class="gyro" viewBox="-10 -10 20 20" aria-hidden="true" focusable="false">
@@ -463,8 +468,9 @@ body:has(.reel.on) .orbit{--play:paused}
 </footer>
 </div>
 
-<div class="reel" id="reel" role="dialog" aria-modal="true" aria-label="monowheelers" aria-hidden="true" tabindex="-1">
-  <video muted loop playsinline webkit-playsinline preload="metadata" poster="/40/evidence/monowheelers.png" src="/40/running/running.mp4" disableremoteplayback x-webkit-airplay="deny"></video>
+<div class="reel" id="reel" role="dialog" aria-modal="true" aria-label="Monowheelers" aria-hidden="true" tabindex="-1">
+<button class="reel-close" type="button">Close</button>
+<video muted loop playsinline webkit-playsinline preload="none" poster="/40/evidence/monowheelers.png" data-src="/40/running/running.mp4" disableremoteplayback x-webkit-airplay="deny"></video>
 </div>
 
 <script>
@@ -507,58 +513,7 @@ body:has(.reel.on) .orbit{--play:paused}
 </script>
 
 <script>
-/* Reel interaction: preserve the ordinary link as a fallback if JavaScript is unavailable. */
-(function(){
-  var reel=document.getElementById('reel'),v=reel.querySelector('video'),wrap=document.querySelector('.wrap'),orbit=document.getElementById('orbit');
-  var mq=window.matchMedia('(orientation: portrait)'),isOpen=false,trigger=null;
-  v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=false;
-  function noop(){}
-  orbit.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')orbit.classList.add('touch-paused')});
-  window.addEventListener('pointerup',function(){orbit.classList.remove('touch-paused')});
-  window.addEventListener('pointercancel',function(){orbit.classList.remove('touch-paused')});
-  function startTime(){return mq.matches&&isFinite(v.duration)?v.duration*.8:0}
-  function frame(){
-    v.loop=!mq.matches;
-    if(!mq.matches){
-      /* Landscape must always play the complete clip from its first frame. */
-      if(v.currentTime>0.5){try{v.currentTime=0}catch(e){}}
-      return;
-    }
-    if(isFinite(v.duration)&&v.duration&&Math.abs(v.currentTime-startTime())>1){
-      try{v.currentTime=startTime()}catch(e){}
-    }
-  }
-  function openReel(link){
-    trigger=link;
-    v.muted=true;isOpen=true;
-    wrap.setAttribute('inert','');
-    reel.classList.add('on');reel.setAttribute('aria-hidden','false');
-    reel.focus();
-    var p=v.play();if(p&&p.catch)p.catch(noop);
-    frame();history.pushState({reel:1},'','#monowheelers');
-  }
-  function closeReel(){
-    isOpen=false;v.pause();wrap.removeAttribute('inert');reel.classList.remove('on');reel.setAttribute('aria-hidden','true');window.scrollTo(0,0);
-    if(trigger){trigger.focus();trigger=null}
-  }
-  v.addEventListener('loadedmetadata',function(){if(isOpen)frame()});
-  v.addEventListener('ended',function(){if(isOpen&&mq.matches){v.currentTime=startTime();var p=v.play();if(p&&p.catch)p.catch(noop)}});
-  if(mq.addEventListener)mq.addEventListener('change',function(){if(isOpen)frame()});
-  document.querySelectorAll('[data-reel]').forEach(function(a){
-    a.addEventListener('click',function(e){
-      if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-      e.preventDefault();openReel(a);
-    });
-  });
-  window.addEventListener('popstate',function(){if(isOpen)closeReel();window.scrollTo(0,0)});
-  window.addEventListener('orientationchange',function(){if(!isOpen)window.scrollTo(0,0)});
-  reel.addEventListener('click',function(e){
-    if(e.target===v&&v.paused){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(noop);return}
-    if(history.state&&history.state.reel)history.back();else closeReel();
-  });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)reel.click()});
-})();
-</script>
+(function(){var reel=document.getElementById('reel'),v=reel.querySelector('video'),wrap=document.querySelector('.wrap'),orbit=document.getElementById('orbit'),close=reel.querySelector('.reel-close'),pause=document.querySelector('.pause'),isOpen=false,trigger=null;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=false;function open(link){if(isOpen)return;trigger=link||document.querySelector('[data-reel]');if(!v.src){v.src=v.dataset.src;v.load()}isOpen=true;wrap.setAttribute('inert','');reel.classList.add('on');reel.setAttribute('aria-hidden','false');history.replaceState({reel:1},'','#monowheelers');close.focus();var p=v.play();if(p&&p.catch)p.catch(function(){})}function shut(){if(!isOpen)return;isOpen=false;v.pause();wrap.removeAttribute('inert');reel.classList.remove('on');reel.setAttribute('aria-hidden','true');if(location.hash==='#monowheelers')history.replaceState(null,'',location.pathname+location.search);if(trigger)trigger.focus()}pause.addEventListener('click',function(){var p=orbit.classList.toggle('paused');pause.setAttribute('aria-pressed',String(p));pause.textContent=p?'Play motion':'Pause motion'});close.addEventListener('click',shut);document.querySelectorAll('[data-reel]').forEach(function(x){x.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();open(x)})});reel.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();shut()}if(e.key==='Tab'){e.preventDefault();close.focus()}});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)shut()});if(location.hash==='#monowheelers')open(null)})();</script>
 
 
 </body>
