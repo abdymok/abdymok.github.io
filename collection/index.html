@@ -221,17 +221,6 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   pointer-events: none;
 }
 
-.title {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  transform: translateY(-50%);
-  white-space: nowrap;
-  font: 400 clamp(20px, calc(var(--size) * .06), 50px)/1.05 var(--serif);
-  letter-spacing: -.02em;
-}
-
 /* gyroscope: two rings turning on perpendicular axes, never in step */
 .gyro {
   position: absolute;
@@ -261,18 +250,6 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 
 .orbit:has(.item:hover) .gyro,
 .orbit:has(.item:focus-visible) .gyro { opacity: 0; }
-
-.line {
-  position: absolute;
-  left: -10%;
-  right: -10%;
-  top: calc(var(--size) * .045);
-  margin: 0;
-  text-wrap: balance;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--muted);
-}
 
 footer {
   display: flex;
