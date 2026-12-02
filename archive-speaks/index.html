@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<title>The Archive Speaks · abdymok</title>
+<meta name="description" content="A random voice from eight years of the ukraine@war archive.">
+<link rel="canonical" href="https://abdymok.github.io/archive-speaks/">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111110);--fg:light-dark(#111110,#ecebe6);--muted:light-dark(#66645e,#a2a19a);--rule:color-mix(in srgb,var(--fg) 22%,transparent);--red:light-dark(#d00,#ff4a3d);--serif:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+html[data-theme="white"]{color-scheme:light}html[data-theme="black"]{color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);color:var(--fg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 var(--sans);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.wrap{max-width:780px;margin:0 auto;padding:20px 22px 32px;min-height:100svh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:14px;letter-spacing:.04em}
+.home .y{color:var(--red)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:9vh 0 10vh}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+h1{font:400 clamp(36px,8vw,58px)/1.02 var(--serif);letter-spacing:-.025em;margin:0 0 14px}
+.intro{font:19px/1.45 var(--serif);color:var(--muted);max-width:34em;margin:0 0 46px}
+.entry{border-top:1px solid var(--fg);border-bottom:1px solid var(--fg);padding:24px 0 28px;min-height:220px}
+.entry-meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+.entry-title{font:400 clamp(25px,5vw,36px)/1.16 var(--serif);margin:0 0 18px}
+.excerpt{font:18px/1.55 var(--serif);max-width:66ch;white-space:pre-line}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+button{appearance:none;border:1px solid var(--fg);border-radius:999px;background:transparent;color:var(--fg);font:14px var(--sans);min-height:46px;padding:0 18px;cursor:pointer}
+button.primary{background:var(--fg);color:var(--bg)}
+button:disabled{opacity:.45;cursor:wait}
+.source{display:inline-block;margin-top:18px;color:var(--muted);font-size:13px}
+.status{font-size:13px;color:var(--muted);min-height:22px;margin-top:14px}
+footer{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:13px;padding-top:20px;border-top:1px solid var(--rule)}
+@media(max-width:520px){.wrap{padding-left:18px;padding-right:18px}main{padding:7vh 0}.intro{margin-bottom:34px}.entry{min-height:260px}.controls button{flex:1 1 42%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="home" href="/"><span>abd<span class="y">y</span>mok</span></a><a href="/collection/">Collection</a></header>
+<main>
+<div class="kicker">Eight years · one random dispatch</div>
+<h1>The Archive Speaks</h1>
+<p class="intro">A small voice from the past. No search, no chronology, no particular reason. Just open the door.</p>
+<section class="entry" aria-live="polite" aria-atomic="true">
+<div class="entry-meta" id="meta">Preparing the archive…</div>
+<h2 class="entry-title" id="title">One moment</h2>
+<div class="excerpt" id="excerpt"></div>
+<a class="source" id="source" href="https://github.com/abdymok/archive_project">Open the annual file ↗</a>
+</section>
+<div class="controls">
+<button class="primary" id="another" type="button" disabled>Another voice</button>
+<button id="read" type="button" disabled>Read aloud</button>
+<button id="stop" type="button" disabled>Stop</button>
+</div>
+<div class="status" id="status" role="status">Loading the annual files…</div>
+</main>
+<footer><span>Kyiv</span><a href="https://abdymok.substack.com">ukraine@war on Substack</a></footer>
+</div>
+<script>
+(function(){
+'use strict';
+var years=[2019,2020,2021,2022,2023,2024,2025,2026],entries=[],current=null;
+var meta=document.getElementById('meta'),title=document.getElementById('title'),excerpt=document.getElementById('excerpt'),source=document.getElementById('source'),status=document.getElementById('status'),another=document.getElementById('another'),read=document.getElementById('read'),stop=document.getElementById('stop');
+function clean(s){return s.replace(/\\[\\`*_{}\[\]()#+.!|>-]/g,'').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/<[^>]*>/g,'').replace(/[*_~`]/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\\s+/g,' ').trim();}
+function parse(md,year){
+ var lines=md.split(/\r?\n/),out=[];
+ for(var i=0;i<lines.length;i++){
+  if(!/^##\s+\S/.test(lines[i]))continue;
+  var heading=clean(lines[i].replace(/^##\s+/,''));
+  var end=i+1;while(end<lines.length&&!/^##\s+\S/.test(lines[end]))end++;
+  var block=lines.slice(i+1,end),dateIndex=-1,date='';
+  for(var j=0;j<Math.min(block.length,8);j++){var m=block[j].match(/\b(20\d{2}-\d{2}-\d{2})\b/);if(m){date=m[1];dateIndex=j;break;}}
+  if(!date)continue;
+  var para=[],started=false;
+  for(var k=dateIndex+1;k<block.length;k++){
+   var line=block[k].trim();
+   if(!line){if(started)break;continue;}
+   if(/^(!\[|\[Video\]|\[Audio\]|\[Image\]|\*Photo|\*Day\s|#{1,6}\s|---|\[\d+\])/.test(line))continue;
+   if(/^[-*+]\s/.test(line)||/^>/.test(line))continue;
+   para.push(line);started=true;
+   if(para.join(' ').length>720)break;
+  }
+  var text=clean(para.join(' '));
+  if(text.length>320)text=text.slice(0,317).replace(/\s+\S*$/,'')+'…';
+  if(!text)text='A dispatch from the archive. Open the annual file to read the entry.';
+  out.push({year:year,date:date,title:heading,text:text,url:'https://github.com/abdymok/archive_project/blob/main/'+year+'.md#L1'});
+ }
+ return out;
+}
+function show(entry){
+ current=entry;meta.textContent=entry.date+' · '+entry.year;title.textContent=entry.title;excerpt.textContent=entry.text;source.href=entry.url;source.textContent='Open '+entry.year+' archive on GitHub ↗';read.disabled=false;stop.disabled=false;
+ if(window.speechSynthesis)window.speechSynthesis.cancel();
+ status.textContent=entries.length+' entries in the hat.';
+}
+function randomEntry(){
+ if(!entries.length)return;
+ var next=entries[Math.floor(Math.random()*entries.length)];
+ if(entries.length>1&&current&&next===current)next=entries[(entries.indexOf(next)+1+Math.floor(Math.random()*(entries.length-1)))%entries.length];
+ show(next);
+}
+another.addEventListener('click',randomEntry);
+read.addEventListener('click',function(){if(!current||!window.speechSynthesis)return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(current.title+'. '+current.date+'. '+current.text);u.lang='en-US';window.speechSynthesis.speak(u);status.textContent='Reading this dispatch aloud.';});
+stop.addEventListener('click',function(){if(window.speechSynthesis)window.speechSynthesis.cancel();status.textContent='Speech stopped.';});
+Promise.all(years.map(function(y){return fetch('https://raw.githubusercontent.com/abdymok/archive_project/main/'+y+'.md').then(function(r){if(!r.ok)throw new Error('Could not load '+y);return r.text();}).then(function(md){return parse(md,y);});}))
+.then(function(groups){entries=groups.reduce(function(a,b){return a.concat(b);},[]);if(!entries.length)throw new Error('No dated entries were found.');another.disabled=false;randomEntry();status.textContent=entries.length+' entries ready. Draw another.';})
+.catch(function(err){meta.textContent='The archive is not answering';title.textContent='A temporary silence';excerpt.textContent='The annual files could not be loaded. Check your connection and try again.';status.textContent=err.message;});
+})();
+</script>
+</body>
+</html>
