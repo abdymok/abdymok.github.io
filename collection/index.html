@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abdymok.github.io/collection/">
 <link rel="canonical" href="https://abdymok.github.io/collection/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/mural-180.png">
 
 <meta name="color-scheme" content="light dark">
@@ -26,36 +26,18 @@
 </script>
 <style>
 :root {
-  --bg: #ffffff;
-  --fg: #111110;
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #111110);
+  --fg: light-dark(#111110, #ecebe6);
   --yellow: #f4d35e;
-  --red: #d00;
-  --muted: #5e5d58;
+  --red: light-dark(#d00, #ff4a3d);
+  --muted: light-dark(#5e5d58, #a2a19a);
   --rule: color-mix(in srgb, var(--fg) 20%, transparent);
   --serif: Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not([data-theme="dark"]) {
-    --bg: #111110;
-    --fg: #ecebe6;
-    --yellow: #f4d35e;
-    --red: #ff4a3d;
-    --muted: #a2a19a;
-  }
-}
 html[data-theme="light"] { color-scheme: light; }
-html[data-theme="light"] {
-  color-scheme: light;
-  --bg: #ffffff; --fg: #111110; --yellow: #f4d35e; --red: #d00;
-  --muted: #5e5d58;
-}
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #111110; --fg: #ecebe6; --yellow: #f4d35e; --red: #ff4a3d;
-  --muted: #a2a19a;
-}
+html[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 
