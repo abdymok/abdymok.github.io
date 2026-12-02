@@ -181,7 +181,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 }
 
 .orbit-list { position:absolute; inset:0; list-style:none; margin:0; padding:0; }
-.node {
+.node { display:block; list-style:none;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -399,51 +399,51 @@ body:has(.reel.on) .orbit{--play:paused}
       </a>
     </div></div></li>
 
-    <div class="node" style="--a:45deg"><div class="unspin"><div class="upright">
+    <li class="node" style="--a:45deg"><div class="unspin"><div class="upright">
       <a class="item" href="/40/dnipro/" data-caption="somewhere behind the mist is the city.">
         <span class="art"><img src="/orbit-icons/dnipro-inner.svg" alt=""></span>
         <span class="sr">Dnipro: somewhere behind the mist is the city.</span>
       </a>
     </div></div></li>
 
-    <div class="node" style="--a:90deg"><div class="unspin"><div class="upright">
+    <li class="node" style="--a:90deg"><div class="unspin"><div class="upright">
       <a class="item" href="/40/" data-caption="the forty-box archive.">
         <span class="art"><img src="/orbit-icons/40-inner.svg" alt=""></span>
         <span class="sr">Forty-box archive: the forty-box archive.</span>
       </a>
     </div></div></li>
 
-    <div class="node" style="--a:135deg"><div class="unspin"><div class="upright">
+    <li class="node" style="--a:135deg"><div class="unspin"><div class="upright">
       <a class="item" href="/mural/" data-caption="the living wall.">
         <span class="art"><img src="/orbit-icons/67-inner.svg" alt=""></span>
         <span class="sr">Mural archive: the living wall.</span>
       </a>
     </div></div></li>
 
-    <div class="node" style="--a:180deg"><div class="unspin"><div class="upright">
+    <li class="node" style="--a:180deg"><div class="unspin"><div class="upright">
       <a class="item" href="/21_squares/" data-caption="a small number with a longer story.">
         <span class="art"><img src="/orbit-icons/20-inner.svg" alt=""></span>
         <span class="sr">21 Squares: a small number with a longer story.</span>
       </a>
     </div></div></li>
 
-    <div class="node" style="--a:225deg"><div class="unspin"><div class="upright">
+    <li class="node" style="--a:225deg"><div class="unspin"><div class="upright">
       <a class="item" href="/audio_archive/" data-caption="a record of days, read aloud.">
         <span class="art"><img src="/orbit-icons/record-inner.svg" alt=""></span>
         <span class="sr">Audio archive: a record of days, read aloud.</span>
       </a>
     </div></div></li>
 
-    <div class="node" style="--a:315deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/articles/critical-infrastructure-damage.html" data-caption="a running record of damage to critical infrastructure.">
-        <span class="art"><img src="/orbit-icons/chronology-inner.svg" alt=""></span>
-        <span class="sr">Chronology: a running record of damage to critical infrastructure.</span>
-      </a>
-    </div></div></li>
-    <div class="node" style="--a:270deg"><div class="unspin"><div class="upright">
+    <li class="node" style="--a:270deg"><div class="unspin"><div class="upright">
       <a class="item" href="/40/running.html" data-reel data-caption="kyiv · dnipro">
         <span class="art"><img src="/orbit-icons/monowheelers-inner.svg" alt=""></span>
         <span class="sr">Monowheelers: Kyiv and Dnipro.</span>
+      </a>
+    </div></div></li>
+    <li class="node" style="--a:315deg"><div class="unspin"><div class="upright">
+      <a class="item" href="/40/articles/critical-infrastructure-damage.html" data-caption="a running record of damage to critical infrastructure.">
+        <span class="art"><img src="/orbit-icons/chronology-inner.svg" alt=""></span>
+        <span class="sr">Chronology: a running record of damage to critical infrastructure.</span>
       </a>
     </div></div></li>
 </ul>
