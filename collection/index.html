@@ -218,17 +218,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   height: 62%;
 }
 
-.art img { display: block; width: 100%; height: 100%; object-fit: contain; }
-
-/* The orbit icons are external SVG images, so they need an explicit dark-mode inversion. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .art img { filter: invert(1); }
-  :root:not([data-theme="light"]) .item:hover .art img,
-  :root:not([data-theme="light"]) .item:focus-visible .art img { filter: none; }
-}
-html[data-theme="dark"] .art img { filter: invert(1); }
-html[data-theme="dark"] .item:hover .art img,
-html[data-theme="dark"] .item:focus-visible .art img { filter: none; }
+.art svg { display:block; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
 
 .sr {
   position: absolute;
@@ -366,6 +356,7 @@ body:has(.reel.on) .orbit{--play:paused}
 </script>
 </head>
 <body>
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><symbol id="ico-balcony" viewBox="0 0 48 48"><rect x="12" y="9" width="24" height="26"/><path d="M24 9V35M8 39H40"/></symbol><symbol id="ico-dnipro" viewBox="0 0 48 48"><path d="M6 14 C14 9 20 19 28 14 S38 10 42 14M6 24 C14 19 20 29 28 24 S38 20 42 24M6 34 C14 29 20 39 28 34 S38 30 42 34"/></symbol><symbol id="ico-forty" viewBox="0 0 48 48"><rect x="7" y="7" width="8" height="8"/><rect x="20" y="7" width="8" height="8"/><rect x="33" y="7" width="8" height="8"/><rect x="7" y="20" width="8" height="8"/><rect x="20" y="20" width="8" height="8"/><rect x="33" y="20" width="8" height="8"/><rect x="7" y="33" width="8" height="8"/><rect x="20" y="33" width="8" height="8"/><rect x="33" y="33" width="8" height="8"/></symbol><symbol id="ico-mural" viewBox="0 0 48 48"><path d="M7 10H41V38H7Z M7 19H41 M7 28.5H25M29 28.5H41 M20 10V19M31.5 10V19M14 19V28.5M26.5 19V28.5M21 28.5V38"/></symbol><symbol id="ico-squares" viewBox="0 0 48 48"><circle cx="24" cy="24" r="5"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="17"/></symbol><symbol id="ico-audio" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17.5"/><circle cx="24" cy="24" r="6.5"/><circle cx="24" cy="24" r="1.4" fill="currentColor" stroke="none"/><path d="M24 6.5v11M24 30.5v11M6.5 24h11M30.5 24h11" opacity=".5"/></symbol><symbol id="ico-chrono" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15.5"/><circle cx="24" cy="24" r="3"/><g><path d="M20.5 6.5H27.5M20.5 13.5H27.5M21.5 7L26.5 13M26.5 7L21.5 13"/><animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="12s" repeatCount="indefinite"/></g></symbol><symbol id="ico-wheelers" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="6"/></symbol></svg>
 <div class="wrap">
 <header class="bar">
   <a class="home" href="/" aria-label="abdymok, home">
@@ -394,55 +385,55 @@ body:has(.reel.on) .orbit{--play:paused}
 
     <li class="node" style="--a:0deg"><div class="unspin"><div class="upright">
       <a class="item" href="/mural/balcony/" data-caption="a view from the city, not above it.">
-        <span class="art"><img src="/orbit-icons/balcony-inner.svg" alt=""></span>
+        <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-balcony"/></svg></span>
         <span class="sr">Balcony: a view from the city, not above it.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:45deg"><div class="unspin"><div class="upright">
       <a class="item" href="/40/dnipro/" data-caption="somewhere behind the mist is the city.">
-        <span class="art"><img src="/orbit-icons/dnipro-inner.svg" alt=""></span>
+        <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-dnipro"/></svg></span>
         <span class="sr">Dnipro: somewhere behind the mist is the city.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:90deg"><div class="unspin"><div class="upright">
       <a class="item" href="/40/" data-caption="the forty-box archive.">
-        <span class="art"><img src="/orbit-icons/40-inner.svg" alt=""></span>
+        <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-forty"/></svg></span>
         <span class="sr">Forty-box archive: the forty-box archive.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:135deg"><div class="unspin"><div class="upright">
       <a class="item" href="/mural/" data-caption="the living wall.">
-        <span class="art"><img src="/orbit-icons/67-inner.svg" alt=""></span>
+        <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-mural"/></svg></span>
         <span class="sr">Mural archive: the living wall.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:180deg"><div class="unspin"><div class="upright">
       <a class="item" href="/21_squares/" data-caption="a small number with a longer story.">
-        <span class="art"><img src="/orbit-icons/20-inner.svg" alt=""></span>
+        <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-squares"/></svg></span>
         <span class="sr">21 Squares: a small number with a longer story.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:225deg"><div class="unspin"><div class="upright">
       <a class="item" href="/audio_archive/" data-caption="a record of days, read aloud.">
-        <span class="art"><img src="/orbit-icons/record-inner.svg" alt=""></span>
+        <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-audio"/></svg></span>
         <span class="sr">Audio archive: a record of days, read aloud.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:270deg"><div class="unspin"><div class="upright">
       <a class="item" href="/40/running.html" data-reel data-caption="kyiv · dnipro">
-        <span class="art"><img src="/orbit-icons/monowheelers-inner.svg" alt=""></span>
+        <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-wheelers"/></svg></span>
         <span class="sr">Monowheelers: Kyiv and Dnipro.</span>
       </a>
     </div></div></li>
     <li class="node" style="--a:315deg"><div class="unspin"><div class="upright">
       <a class="item" href="/40/articles/critical-infrastructure-damage.html" data-caption="a running record of damage to critical infrastructure.">
-        <span class="art"><img src="/orbit-icons/chronology-inner.svg" alt=""></span>
+        <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-chrono"/></svg></span>
         <span class="sr">Chronology: a running record of damage to critical infrastructure.</span>
       </a>
     </div></div></li>
