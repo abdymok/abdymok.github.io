@@ -239,18 +239,6 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 .orbit:has(.item:hover) .gyro,
 .orbit:has(.item:focus-visible) .gyro { opacity: 0; }
 
-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 20px;
-  padding-bottom: 22px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-footer a { display:inline-flex; align-items:center; min-height:44px; padding:10px 0 10px 12px; }
 
 .project-name { min-height:24px; margin:-24px auto 0; text-align:center; font:15px/1.4 var(--serif); letter-spacing:.01em; }
 .project-name a { display:inline-block; padding:2px 10px; text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:3px; }
@@ -276,7 +264,6 @@ footer a { display:inline-flex; align-items:center; min-height:44px; padding:10p
     transform: translateY(-9%);
   }
   .project-name { margin-top: -8px; }
-  footer { transform: translateY(2vh); }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -406,10 +393,6 @@ body:has(.reel.on) .orbit{--play:paused}
 <p class="project-name" aria-live="polite"><a id="project-name" href="/mural/balcony/">Balcony</a></p>
 </main>
 
-<footer>
-  <span aria-hidden="true">Kyiv</span>
-  <a href="https://abdymok.substack.com">Substack</a>
-</footer>
 </div>
 
 <div class="reel" id="reel" role="dialog" aria-modal="true" aria-label="Monowheelers" aria-hidden="true" tabindex="-1">
