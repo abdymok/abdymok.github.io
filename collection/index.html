@@ -64,7 +64,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-of
 .bar { padding: 14px 0 6px; transform: translateY(3vh); }
 main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 
- .pause { flex:0 0 auto; min-height:44px; border:1px solid var(--rule); border-radius:999px; padding:8px 12px; color:var(--fg); background:var(--bg); font:13px var(--sans); cursor:pointer; }
 .orbit.paused { --play: paused; }
 .home {
   display: inline-flex;
@@ -409,7 +408,6 @@ body:has(.reel.on) .orbit{--play:paused}
 
 <footer>
   <span aria-hidden="true">Kyiv</span>
-  <button class="pause" type="button" aria-pressed="false">Pause motion</button>
   <a href="https://abdymok.substack.com">Substack</a>
 </footer>
 </div>
@@ -493,7 +491,7 @@ body:has(.reel.on) .orbit{--play:paused}
 </script>
 
 <script>
-(function(){var reel=document.getElementById('reel'),v=reel.querySelector('video'),wrap=document.querySelector('.wrap'),orbit=document.getElementById('orbit'),close=reel.querySelector('.reel-close'),pause=document.querySelector('.pause'),isOpen=false,trigger=null;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=false;function open(link){if(isOpen)return;trigger=link||document.querySelector('[data-reel]');if(!v.src){v.src=v.dataset.src;v.load()}isOpen=true;wrap.setAttribute('inert','');reel.classList.add('on');reel.setAttribute('aria-hidden','false');history.replaceState({reel:1},'','#monowheelers');close.focus();var p=v.play();if(p&&p.catch)p.catch(function(){})}function shut(){if(!isOpen)return;isOpen=false;v.pause();wrap.removeAttribute('inert');reel.classList.remove('on');reel.setAttribute('aria-hidden','true');if(location.hash==='#monowheelers')history.replaceState(null,'',location.pathname+location.search);if(trigger)trigger.focus()}pause.addEventListener('click',function(){var p=orbit.classList.toggle('paused');pause.setAttribute('aria-pressed',String(p));pause.textContent=p?'Play motion':'Pause motion'});close.addEventListener('click',shut);document.querySelectorAll('[data-reel]').forEach(function(x){x.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();open(x)})});reel.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();shut()}if(e.key==='Tab'){e.preventDefault();close.focus()}});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)shut()});if(location.hash==='#monowheelers')open(null)})();</script>
+(function(){var reel=document.getElementById('reel'),v=reel.querySelector('video'),wrap=document.querySelector('.wrap'),close=reel.querySelector('.reel-close'),isOpen=false,trigger=null;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=false;function open(link){if(isOpen)return;trigger=link||document.querySelector('[data-reel]');if(!v.src){v.src=v.dataset.src;v.load()}isOpen=true;wrap.setAttribute('inert','');reel.classList.add('on');reel.setAttribute('aria-hidden','false');history.replaceState({reel:1},'','#monowheelers');close.focus();var p=v.play();if(p&&p.catch)p.catch(function(){})}function shut(){if(!isOpen)return;isOpen=false;v.pause();wrap.removeAttribute('inert');reel.classList.remove('on');reel.setAttribute('aria-hidden','true');if(location.hash==='#monowheelers')history.replaceState(null,'',location.pathname+location.search);if(trigger)trigger.focus()}close.addEventListener('click',shut);document.querySelectorAll('[data-reel]').forEach(function(x){x.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();open(x)})});reel.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();shut()}if(e.key==='Tab'){e.preventDefault();close.focus()}});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)shut()});if(location.hash==='#monowheelers')open(null)})();</script>
 
 
 </body>
