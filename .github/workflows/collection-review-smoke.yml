@@ -88,7 +88,7 @@ jobs:
               console.error(failures.join('\\n'));
               process.exit(1);
             }
-            console.log('PASS: three viewport layouts, no horizontal overflow, ten spokes, label placement, desktop hover, keyboard focus, footer pause, and north-marker calculation.');
+            console.log('PASS: five viewport layouts, no horizontal overflow, ten spokes, label placement, desktop hover, keyboard focus, footer pause, and north-marker calculation.');
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
       - uses: actions/upload-artifact@v4
