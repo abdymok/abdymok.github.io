@@ -64,7 +64,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-of
 .bar { padding: 14px 0 6px; transform: translateY(3vh); }
 main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 
- .pause { position:absolute; right:0; top:0; z-index:5; border:1px solid var(--rule); border-radius:999px; padding:8px 12px; color:var(--fg); background:var(--bg); font:13px var(--sans); cursor:pointer; }
+ .pause { flex:0 0 auto; min-height:44px; border:1px solid var(--rule); border-radius:999px; padding:8px 12px; color:var(--fg); background:var(--bg); font:13px var(--sans); cursor:pointer; }
 .orbit.paused { --play: paused; }
 .home {
   display: inline-flex;
@@ -251,7 +251,12 @@ footer {
   font-size: 14px;
 }
 
-footer a { padding: 10px 0 10px 12px; }
+footer a { display:inline-flex; align-items:center; min-height:44px; padding:10px 0 10px 12px; }
+
+.project-name { min-height:24px; margin:-24px auto 0; text-align:center; font:15px/1.4 var(--serif); letter-spacing:.01em; }
+.project-name a { display:inline-block; padding:2px 10px; text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:3px; }
+.project-name a:focus-visible { outline:2px solid var(--fg); outline-offset:3px; }
+@media (hover:hover) and (pointer:fine) { .project-name a:hover { text-decoration-color:var(--fg); } }
 
 @media(min-width:760px) {
   .wrap { padding: 0 32px; }
@@ -302,8 +307,7 @@ body:has(.reel.on) .orbit{--play:paused}
 <main>
 <h1 class="sr">abdymok · collection</h1>
 <div class="orbit" id="orbit">
-<button class="pause" type="button" aria-pressed="false">Pause motion</button>
-  <svg class="dial" id="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
+<svg class="dial" id="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
   <div class="track" aria-hidden="true"></div>
   <nav class="ring" aria-label="Collection">
     <span class="spoke" style="--a:0deg" aria-hidden="true"></span>
@@ -319,68 +323,68 @@ body:has(.reel.on) .orbit{--play:paused}
 
 <ul class="orbit-list">
     <li class="node" style="--a:0deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/mural/balcony/">
+      <a class="item" href="/mural/balcony/" data-name="Balcony">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-balcony"/></svg></span>
         <span class="sr">Balcony: a view from the city, not above it.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:36deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/dnipro/">
+      <a class="item" href="/40/dnipro/" data-name="Dnipro">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-dnipro"/></svg></span>
         <span class="sr">Dnipro: somewhere behind the mist is the city.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:72deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/">
+      <a class="item" href="/40/" data-name="Forty">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-forty"/></svg></span>
         <span class="sr">Forty-box archive.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:108deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/mural/">
+      <a class="item" href="/mural/" data-name="Mural archive">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-mural"/></svg></span>
         <span class="sr">Mural archive: the living wall.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:144deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/21_squares/">
+      <a class="item" href="/21_squares/" data-name="20 Squares">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-squares"/></svg></span>
-        <span class="sr">21 Squares: a small number with a longer story.</span>
+        <span class="sr">20 Squares: a small number with a longer story.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:180deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/audio_archive/">
+      <a class="item" href="/audio_archive/" data-name="Audio archive">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-audio"/></svg></span>
         <span class="sr">Audio archive: a record of days, read aloud.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:216deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/running.html" data-reel>
+      <a class="item" href="/40/running.html" data-reel data-name="Monowheelers">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-wheelers"/></svg></span>
         <span class="sr">Monowheelers: Kyiv and Dnipro.</span>
       </a>
     </div></div></li>
     <li class="node" style="--a:252deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/articles/critical-infrastructure-damage.html">
+      <a class="item" href="/40/articles/critical-infrastructure-damage.html" data-name="Chronology">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-chrono"/></svg></span>
         <span class="sr">Chronology: a dated record of damage to critical infrastructure, closing Dec. 31, 2026.</span>
       </a>
     </div></div></li>
     <li class="node" style="--a:288deg"><div class="unspin"><div class="upright">
-      <a class="item" href="https://abdymok.github.io/the-ladder/">
+      <a class="item" href="https://abdymok.github.io/the-ladder/" data-name="The Ladder">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-ladder"/></svg></span>
         <span class="sr">The Ladder: a visual register of civilian fatalities and infrastructure observations.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:324deg"><div class="unspin"><div class="upright">
-      <a class="item" href="https://abdymok.github.io/the_black_square/">
+      <a class="item" href="https://abdymok.github.io/the_black_square/" data-name="The Black Square">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-black-square"/></svg></span>
         <span class="sr">The Black Square.</span>
       </a>
@@ -399,10 +403,12 @@ body:has(.reel.on) .orbit{--play:paused}
     </svg>
   </div>
 </div>
+<p class="project-name" aria-live="polite"><a id="project-name" href="/mural/balcony/">Balcony</a></p>
 </main>
 
 <footer>
   <span aria-hidden="true">Kyiv</span>
+  <button class="pause" type="button" aria-pressed="false">Pause motion</button>
   <a href="https://abdymok.substack.com">Substack</a>
 </footer>
 </div>
@@ -448,7 +454,41 @@ body:has(.reel.on) .orbit{--play:paused}
   }
 })();
 
-/* Icon labels and captions stay hidden. The links retain accessible names. */
+/* The red index identifies the project passing twelve o'clock. */
+(function(){
+  var ring=document.querySelector('.ring');
+  var items=Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var label=document.getElementById('project-name');
+  var hovered=null, focused=null, last=-1;
+  function indexAtNorth(){
+    var tr=getComputedStyle(ring).transform, angle=0;
+    if(tr && tr!=='none'){
+      var m=tr.match(/^matrix\\(([^)]+)\\)$/);
+      if(m){var v=m[1].split(',').map(Number);angle=Math.atan2(v[1],v[0])*180/Math.PI;}
+    }
+    angle=(angle%360+360)%360;
+    return (Math.round((((360-angle)%360+360)%360)/36))%items.length;
+  }
+  function display(item){
+    if(!item)return;
+    label.textContent=item.dataset.name;
+    label.href=item.href;
+  }
+  function update(){
+    if(hovered){display(hovered);return;}
+    if(focused){display(focused);return;}
+    var i=indexAtNorth();
+    if(i!==last){last=i;display(items[i]);}
+  }
+  items.forEach(function(item){
+    item.addEventListener('pointerenter',function(){hovered=item;update();});
+    item.addEventListener('pointerleave',function(){if(hovered===item)hovered=null;update();});
+    item.addEventListener('focus',function(){focused=item;update();});
+    item.addEventListener('blur',function(){if(focused===item)focused=null;update();});
+  });
+  update();
+  window.setInterval(update,250);
+})();
 </script>
 
 <script>
