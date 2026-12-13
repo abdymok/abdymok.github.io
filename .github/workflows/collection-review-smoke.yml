@@ -33,7 +33,9 @@ jobs:
             const browser = await chromium.launch({ headless: true });
             const failures = [];
             for (const viewport of [
-              { width: 375, height: 812, name: 'iphone-11-portrait' },
+              { width: 414, height: 896, name: 'iphone-11-portrait' },
+              { width: 896, height: 414, name: 'iphone-11-landscape' },
+              { width: 375, height: 812, name: 'compact-phone' },
               { width: 414, height: 715, name: 'phone-short' },
               { width: 1440, height: 900, name: 'laptop' }
             ]) {
