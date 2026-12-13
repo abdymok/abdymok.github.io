@@ -129,18 +129,6 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 .orbit:has(.item:focus-visible),
 .orbit.touch-paused { --play: paused; }
 
-.spoke {
-  position: absolute;
-  left: 50%;
-  width: 1px;
-  background: var(--rule);
-  --len: calc(var(--R) - var(--hub));
-  height: var(--len);
-  top: calc(50% - var(--hub) - var(--len));
-  transform-origin: 0 calc(var(--hub) + var(--len));
-  transform: rotate(var(--a));
-}
-
 .orbit-list { position:absolute; inset:0; list-style:none; margin:0; padding:0; }
 .node { display:block; list-style:none;
   position: absolute;
@@ -274,16 +262,6 @@ body:has(.reel.on) .orbit{--play:paused}
 <svg class="dial" id="dial" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
   <div class="track" aria-hidden="true"></div>
   <nav class="ring" aria-label="Collection">
-    <span class="spoke" style="--a:0deg" aria-hidden="true"></span>
-    <span class="spoke" style="--a:36deg" aria-hidden="true"></span>
-    <span class="spoke" style="--a:72deg" aria-hidden="true"></span>
-    <span class="spoke" style="--a:108deg" aria-hidden="true"></span>
-    <span class="spoke" style="--a:144deg" aria-hidden="true"></span>
-    <span class="spoke" style="--a:180deg" aria-hidden="true"></span>
-    <span class="spoke" style="--a:216deg" aria-hidden="true"></span>
-    <span class="spoke" style="--a:252deg" aria-hidden="true"></span>
-    <span class="spoke" style="--a:288deg" aria-hidden="true"></span>
-    <span class="spoke" style="--a:324deg" aria-hidden="true"></span>
 
 <ul class="orbit-list">
     <li class="node" style="--a:0deg"><div class="unspin"><div class="upright">
