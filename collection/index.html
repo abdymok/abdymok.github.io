@@ -463,7 +463,7 @@ body:has(.reel.on) .orbit{--play:paused}
   function indexAtNorth(){
     var tr=getComputedStyle(ring).transform, angle=0;
     if(tr && tr!=='none'){
-      var m=tr.match(/^matrix\\(([^)]+)\\)$/);
+      var m=tr.match(/^matrix\(([^)]+)\)$/);
       if(m){var v=m[1].split(',').map(Number);angle=Math.atan2(v[1],v[0])*180/Math.PI;}
     }
     angle=(angle%360+360)%360;
