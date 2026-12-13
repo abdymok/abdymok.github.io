@@ -51,8 +51,8 @@ jobs:
                 footer: document.querySelector('footer').getBoundingClientRect().toJSON()
               }));
               if (dimensions.scroll > dimensions.width) failures.push('Horizontal overflow at ' + viewport.name);
-              if (dimensions.label.top < dimensions.orbit.bottom - 30) failures.push('Project label overlaps dial at ' + viewport.name);
-              if (dimensions.label.bottom > dimensions.footer.top) failures.push('Project label overlaps footer at ' + viewport.name);
+              if (dimensions.label.top < dimensions.orbit.bottom + 8) failures.push('Project label overlaps dial at ' + viewport.name);
+              if (dimensions.label.bottom > dimensions.footer.top - 6) failures.push('Project label overlaps footer at ' + viewport.name);
               if (await page.locator('.item').count() !== 10) failures.push('Expected ten spokes at ' + viewport.name);
               if (await page.locator('footer .pause').count() !== 1) failures.push('Pause control missing from footer at ' + viewport.name);
               if (await page.locator('.orbit > .pause').count() !== 0) failures.push('Pause control remains over dial at ' + viewport.name);
