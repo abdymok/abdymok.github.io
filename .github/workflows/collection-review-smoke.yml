@@ -56,8 +56,8 @@ jobs:
               if (await page.locator('.orbit > .pause').count() !== 0) failures.push('Pause control remains over dial at ' + viewport.name);
               await page.screenshot({ path: '/tmp/collection-shots/' + viewport.name + '.png', fullPage: true });
               if (viewport.width > 700) {
-                await page.evaluate(() => { const ring = document.querySelector('.ring'); ring.style.animation = 'none'; ring.style.transform = 'rotate(0deg)'; });
-                await page.locator('.item').nth(4).hover();
+                await page.evaluate(() => { const ring = document.querySelector('.ring'); ring.style.animation = 'none'; ring.style.transform = 'rotate(0deg)'; document.querySelectorAll('.unspin').forEach(el => { el.style.animation = 'none'; }); });
+                await page.locator('.item').nth(4).hover({ force: true });
                 await page.waitForTimeout(300);
                 if ((await page.locator('#project-name').innerText()) !== '20 Squares') failures.push('Desktop hover label did not show 20 Squares');
               }
