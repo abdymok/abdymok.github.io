@@ -1,0 +1,94 @@
+name: Collection review smoke test
+on:
+  push:
+    branches:
+      - collection-labels-footer-links-2026-12-13
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium and Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve review branch
+        run: |
+          python3 -m http.server 4173 >/tmp/collection-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:4173/collection/ >/dev/null && break
+            sleep 1
+          done
+      - name: Render and test collection at phone and laptop sizes
+        run: |
+          mkdir -p /tmp/collection-shots
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const failures = [];
+            for (const viewport of [
+              { width: 375, height: 812, name: 'iphone-11-portrait' },
+              { width: 414, height: 715, name: 'phone-short' },
+              { width: 1440, height: 900, name: 'laptop' }
+            ]) {
+              const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+              await page.goto('http://127.0.0.1:4173/collection/', { waitUntil: 'networkidle' });
+              await page.waitForSelector('#project-name');
+              await page.waitForTimeout(500);
+              const dimensions = await page.evaluate(() => ({
+                width: document.documentElement.clientWidth,
+                scroll: document.documentElement.scrollWidth,
+                orbit: document.querySelector('.orbit').getBoundingClientRect().toJSON(),
+                label: document.querySelector('.project-name').getBoundingClientRect().toJSON(),
+                footer: document.querySelector('footer').getBoundingClientRect().toJSON()
+              }));
+              if (dimensions.scroll > dimensions.width) failures.push('Horizontal overflow at ' + viewport.name);
+              if (dimensions.label.top < dimensions.orbit.bottom - 30) failures.push('Project label overlaps dial at ' + viewport.name);
+              if (dimensions.label.bottom > dimensions.footer.top) failures.push('Project label overlaps footer at ' + viewport.name);
+              if (await page.locator('.item').count() !== 10) failures.push('Expected ten spokes at ' + viewport.name);
+              if (await page.locator('footer .pause').count() !== 1) failures.push('Pause control missing from footer at ' + viewport.name);
+              if (await page.locator('.orbit > .pause').count() !== 0) failures.push('Pause control remains over dial at ' + viewport.name);
+              await page.screenshot({ path: '/tmp/collection-shots/' + viewport.name + '.png', fullPage: true });
+              if (viewport.width > 700) {
+                await page.locator('.item').nth(4).hover();
+                await page.waitForTimeout(300);
+                if ((await page.locator('#project-name').innerText()) !== '20 Squares') failures.push('Desktop hover label did not show 20 Squares');
+              }
+              await page.locator('.item').nth(0).focus();
+              await page.waitForTimeout(300);
+              if ((await page.locator('#project-name').innerText()) !== 'Balcony') failures.push('Keyboard focus label did not show Balcony at ' + viewport.name);
+              await page.locator('footer .pause').click();
+              if (await page.locator('.orbit').evaluate(el => !el.classList.contains('paused'))) failures.push('Footer pause did not pause the dial at ' + viewport.name);
+              await page.close();
+            }
+            const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+            await page.goto('http://127.0.0.1:4173/collection/', { waitUntil: 'networkidle' });
+            await page.evaluate(() => {
+              const ring = document.querySelector('.ring');
+              ring.style.animation = 'none';
+              ring.style.transform = 'rotate(36deg)';
+            });
+            await page.waitForTimeout(350);
+            const atNorth = await page.locator('#project-name').innerText();
+            if (atNorth !== 'The Black Square') failures.push('North marker calculation at +36deg returned ' + atNorth);
+            await page.screenshot({ path: '/tmp/collection-shots/north-marker-check.png', fullPage: true });
+            await page.close();
+            await browser.close();
+            if (failures.length) {
+              console.error(failures.join('\\n'));
+              process.exit(1);
+            }
+            console.log('PASS: three viewport layouts, no horizontal overflow, ten spokes, label placement, desktop hover, keyboard focus, footer pause, and north-marker calculation.');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: collection-review-screenshots
+          path: /tmp/collection-shots/*.png
+          if-no-files-found: error
