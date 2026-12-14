@@ -265,55 +265,55 @@ body:has(.reel.on) .orbit{--play:paused}
 
 <ul class="orbit-list">
     <li class="node" style="--a:0deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/mural/balcony/" data-name="Balcony">
+      <a class="item" href="https://abdymok.github.io/mural/balcony/" data-name="Balcony">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-balcony"/></svg></span>
         <span class="sr">Balcony: a view from the city, not above it.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:36deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/dnipro/" data-name="Dnipro">
+      <a class="item" href="https://abdymok.github.io/40/dnipro/" data-name="Dnipro">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-dnipro"/></svg></span>
         <span class="sr">Dnipro: somewhere behind the mist is the city.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:72deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/" data-name="Forty">
+      <a class="item" href="https://abdymok.github.io/40/" data-name="Forty">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-forty"/></svg></span>
         <span class="sr">Forty-box archive.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:108deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/mural/" data-name="Mural archive">
+      <a class="item" href="https://abdymok.github.io/mural/" data-name="Mural archive">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-mural"/></svg></span>
         <span class="sr">Mural archive: the living wall.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:144deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/21_squares/" data-name="20 Squares">
+      <a class="item" href="https://abdymok.github.io/21_squares/" data-name="20 Squares">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-squares"/></svg></span>
         <span class="sr">20 Squares: a small number with a longer story.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:180deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/audio_archive/" data-name="Audio archive">
+      <a class="item" href="https://abdymok.github.io/audio_archive/" data-name="Audio archive">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-audio"/></svg></span>
         <span class="sr">Audio archive: a record of days, read aloud.</span>
       </a>
     </div></div></li>
 
     <li class="node" style="--a:216deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/running.html" data-reel data-name="Monowheelers">
+      <a class="item" href="https://abdymok.github.io/40/running.html" data-reel data-name="Monowheelers">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-wheelers"/></svg></span>
         <span class="sr">Monowheelers: Kyiv and Dnipro.</span>
       </a>
     </div></div></li>
     <li class="node" style="--a:252deg"><div class="unspin"><div class="upright">
-      <a class="item" href="/40/articles/critical-infrastructure-damage.html" data-name="Chronology">
+      <a class="item" href="https://abdymok.github.io/40/articles/critical-infrastructure-damage.html" data-name="Chronology">
         <span class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-chrono"/></svg></span>
         <span class="sr">Chronology: a dated record of damage to critical infrastructure, closing Dec. 31, 2026.</span>
       </a>
@@ -392,7 +392,6 @@ body:has(.reel.on) .orbit{--play:paused}
 
 
 
-<script>
 (function(){var reel=document.getElementById('reel'),v=reel.querySelector('video'),wrap=document.querySelector('.wrap'),close=reel.querySelector('.reel-close'),isOpen=false,trigger=null;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=false;function open(link){if(isOpen)return;trigger=link||document.querySelector('[data-reel]');if(!v.src){v.src=v.dataset.src;v.load()}isOpen=true;wrap.setAttribute('inert','');reel.classList.add('on');reel.setAttribute('aria-hidden','false');history.replaceState({reel:1},'','#monowheelers');close.focus();var p=v.play();if(p&&p.catch)p.catch(function(){})}function shut(){if(!isOpen)return;isOpen=false;v.pause();wrap.removeAttribute('inert');reel.classList.remove('on');reel.setAttribute('aria-hidden','true');if(location.hash==='#monowheelers')history.replaceState(null,'',location.pathname+location.search);if(trigger)trigger.focus()}close.addEventListener('click',shut);document.querySelectorAll('[data-reel]').forEach(function(x){x.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();open(x)})});reel.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();shut()}if(e.key==='Tab'){e.preventDefault();close.focus()}});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)shut()});if(location.hash==='#monowheelers')open(null)})();</script>
 
 
