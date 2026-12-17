@@ -117,7 +117,7 @@ main{min-height:100svh;display:grid;place-items:center}
  reel.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();shut();return}
   if(e.key==='Tab'){
-   const items=[...reel.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden);
+   const items=[...reel.querySelectorAll('a[href],button:not([disabled]),video[controls],[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden);
    if(items.length===0){e.preventDefault();return}
    const first=items[0],last=items[items.length-1];
    if(e.shiftKey&&(document.activeElement===first||!reel.contains(document.activeElement))){e.preventDefault();last.focus()}
