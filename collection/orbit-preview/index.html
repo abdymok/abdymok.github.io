@@ -25,7 +25,7 @@ main{min-height:100svh;display:grid;place-items:center}
 .glyph{width:23px;height:23px;display:grid;place-items:center;transform:rotate(calc(var(--angle)*-1));transition:opacity .25s ease,transform .25s ease}
 .glyph svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;overflow:visible;animation:counter 240s linear infinite}@keyframes counter{to{transform:rotate(-360deg)}}
 .node[data-name="Dnipro"] .glyph,.node[data-name="Mural archive"] .glyph{opacity:.68}
-.node[data-name="The Black Square"] .glyph svg{stroke-width:1.1;transform:scale(.82)}
+.node[data-name="The Black Square"] .glyph svg{width:82%;height:82%;stroke-width:1.1}
 .node[data-name="The Black Square"] .glyph svg use{color:#252523}
 .node:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .node:focus-visible .glyph{transform:rotate(calc(var(--angle)*-1)) scale(1.18)}
