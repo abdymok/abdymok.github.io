@@ -30,8 +30,8 @@ main{min-height:100svh;display:grid;place-items:center}
 .orbiting{position:absolute;inset:0;animation:orbit 240s linear infinite;will-change:transform}
 @keyframes orbit{to{transform:rotate(360deg)}}
 .node{--angle:calc(var(--i)*36deg);position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;display:grid;place-items:center;transform:rotate(var(--angle)) translateY(calc(var(--size)*-.35));border-radius:50%;color:var(--ink);text-decoration:none;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.node::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff;z-index:-1;pointer-events:none}
-.glyph{width:26px;height:26px;display:grid;place-items:center;color:var(--ink);transform:rotate(calc(var(--angle)*-1));transition:transform .22s ease}
+.node::before{content:"";position:absolute;inset:4px;border-radius:50%;background:transparent;z-index:-1;pointer-events:none}
+.glyph{width:26px;height:26px;display:grid;place-items:center;color:var(--ink);opacity:.55;transform:rotate(calc(var(--angle)*-1));transition:transform .22s ease,opacity .22s ease}
 .glyph svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .node:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .node.selected .glyph{transform:rotate(calc(var(--angle)*-1)) scale(1.18)}
