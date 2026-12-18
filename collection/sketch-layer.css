@@ -1,0 +1,161 @@
+/*
+ * Collection page: sketch background + quiet animation layer.
+ * Self-contained and reversible: delete this file, sketch-layer.js and the
+ * three "sketch-layer" blocks in index.html to return to the previous page.
+ *
+ * Stacking: body (#fff) < .sketch (z 0, never receives pointer events)
+ *           < main / the collection wheel (z 1) < .reel video overlay (z 10).
+ */
+
+.sketch {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint style;
+  /* "cover" sizing for the 1743x902 sketch: always fills the viewport. */
+  --sketch-w: max(100vw, calc(100vh * 1.9324));
+  --sketch-y: 50%;
+}
+@supports (height: 100svh) {
+  .sketch { --sketch-w: max(100vw, calc(100svh * 1.9324)); }
+}
+
+/* Portrait screens: show the middle of the panorama at a readable scale and
+   let the horizon fall just beneath the wheel instead of cropping to a sliver. */
+@media (max-aspect-ratio: 1/1) {
+  .sketch { --sketch-w: 170vw; --sketch-y: 63%; }
+}
+
+.sketch-stage {
+  position: absolute;
+  left: 50%;
+  top: var(--sketch-y);
+  width: var(--sketch-w);
+  aspect-ratio: 1743 / 902;
+  transform: translate(-50%, -50%);
+}
+
+/* The original drawing, untouched apart from a 2% brightness lift that maps
+   its faint off-white paper (~253) onto the page's pure white, so the image
+   has no visible edge where it ends. Ink is unaffected. */
+.sketch-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: brightness(1.02);
+  animation: sketch-in 1.4s ease-out both;
+}
+@keyframes sketch-in { from { opacity: 0 } to { opacity: 1 } }
+
+/* Wheel stays in command: sits above the layer. */
+main { position: relative; z-index: 1; }
+
+/* The caption now sits over the drawing's water and grass; a soft paper-coloured
+   halo keeps it readable without touching the wheel or the image. */
+.caption-title, .caption-description {
+  text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 8px #fff, 0 0 12px #fff;
+}
+
+/* ---------- animation layer (SVG injected by sketch-layer.js) ---------- */
+
+.sketch-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.fx-routes path { fill: none; stroke: none; }
+.sketch-fx.is-debug .fx-routes path { stroke: #c82020; stroke-width: 1; opacity: .6; }
+
+/* Ink language: near-black pen line, white fill so the craft sits "on" the page
+   and hides the hatching behind it, thin pen hatching for shade. */
+.fx-fill  { fill: #fff; stroke: var(--ink, #171715); stroke-width: 1.15; stroke-linejoin: round; stroke-linecap: round; }
+.fx-solid { fill: var(--ink, #171715); stroke: none; }
+.fx-hatch { fill: none; stroke: var(--ink, #171715); stroke-width: .65; stroke-linecap: round; }
+
+.fx-layer .fx-prop { transform-box: fill-box; transform-origin: center; animation: fx-prop .13s linear infinite; }
+@keyframes fx-prop { 0%, 100% { transform: scaleY(1) } 50% { transform: scaleY(.22) } }
+
+/* Missile trail: a dashed pen line, like the scratchy marks in the water. */
+.fx-trail {
+  fill: none;
+  stroke: var(--ink, #171715);
+  stroke-width: .9;
+  stroke-linecap: round;
+  stroke-dasharray: 9 6;
+  opacity: .6;
+  transition: opacity .8s ease-out;
+}
+.fx-trail.is-fading { opacity: 0; }
+
+/* Animations are scoped to .fx-layer so the hidden templates in <defs> never run them. */
+/* ---------- impacts: brief, ink only ---------- */
+
+/* A brief hole in the paper where the hatching is blown out, then the pen strokes. */
+.fx-layer .fx-flash { fill: #fff; animation: fx-flash 1.5s ease-out both; }
+@keyframes fx-flash {
+  0%   { transform: scale(.2); opacity: 1 }
+  30%  { transform: scale(1);  opacity: 1 }
+  100% { transform: scale(1.15); opacity: 0 }
+}
+.fx-layer .fx-burst { animation: fx-burst .75s cubic-bezier(.12, .7, .2, 1) both; }
+.fx-layer .fx-burst line { fill: none; stroke: var(--ink, #171715); stroke-width: 1; stroke-linecap: round; }
+@keyframes fx-burst {
+  0%   { transform: scale(.25); opacity: 1 }
+  55%  { opacity: 1 }
+  100% { transform: scale(1);   opacity: 0 }
+}
+
+.fx-layer .fx-scorch { animation: fx-scorch 3.6s ease-out both; }
+@keyframes fx-scorch { 0% { opacity: 0 } 8% { opacity: .75 } 100% { opacity: 0 } }
+
+.fx-layer .fx-smoke path {
+  fill: none;
+  stroke: var(--ink, #171715);
+  stroke-width: .8;
+  stroke-linecap: round;
+  stroke-dasharray: 5 3.5;
+  animation: fx-smoke 5.4s ease-out both;
+}
+.fx-layer .fx-smoke path:nth-child(2) { animation-delay: .35s; }
+.fx-layer .fx-smoke path:nth-child(3) { animation-delay: .7s; }
+@keyframes fx-smoke {
+  0%   { opacity: 0;   transform: scaleY(.35) }
+  14%  { opacity: .65 }
+  100% { opacity: 0;   transform: translateY(-16px) scaleY(1) }
+}
+
+.fx-layer .fx-ring {
+  fill: none;
+  stroke: var(--ink, #171715);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  animation: fx-ring 2s ease-out both;
+}
+.fx-layer .fx-ring:nth-of-type(2) { animation-delay: .22s; }
+.fx-layer .fx-ring:nth-of-type(3) { animation-delay: .46s; }
+@keyframes fx-ring {
+  0%   { transform: scale(1);  opacity: .9 }
+  100% { transform: scale(48); opacity: 0 }
+}
+.fx-layer .fx-spray { animation: fx-spray .9s ease-out both; }
+.fx-layer .fx-spray line { stroke: var(--ink, #171715); stroke-width: .9; stroke-linecap: round; }
+@keyframes fx-spray {
+  0%   { transform: scaleY(.2); opacity: 1 }
+  40%  { opacity: 1 }
+  100% { transform: scaleY(1);  opacity: 0 }
+}
+
+/* Reduced motion: the script shows a single still drone and nothing moves.
+   This is a belt-and-braces guard in case any animation class is present. */
+@media (prefers-reduced-motion: reduce) {
+  .sketch-img, .fx-prop, .fx-flash, .fx-burst, .fx-scorch, .fx-smoke path, .fx-ring, .fx-spray {
+    animation: none !important;
+  }
+}

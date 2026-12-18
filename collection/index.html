@@ -58,8 +58,14 @@ main{min-height:100svh;display:grid;place-items:center}
 @media(orientation:landscape) and (max-height:500px) and (max-width:950px){.orbit{--size:min(70.4vw,379px);transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){.orbiting,.gyro ellipse,.reel video{animation:none!important;transition:none!important}.glyph{transition:none!important}}
 </style>
+<!-- sketch-layer:start -->
+<link rel="stylesheet" href="/collection/sketch-layer.css">
+<!-- sketch-layer:end -->
 </head>
 <body>
+<!-- sketch-layer:start -->
+<div class="sketch" aria-hidden="true"><div class="sketch-stage"><img class="sketch-img" src="/collection/collection_background.png" alt="" width="1743" height="902" decoding="async"></div></div>
+<!-- sketch-layer:end -->
 <main><section class="preview" aria-label="Collection orbit">
 <div class="orbit" id="orbit">
 <svg class="dial" viewBox="0 0 100 100" aria-hidden="true">
@@ -211,4 +217,7 @@ main{min-height:100svh;display:grid;place-items:center}
   });
 })();
 </script>
+<!-- sketch-layer:start -->
+<script src="/collection/sketch-layer.js"></script>
+<!-- sketch-layer:end -->
 </body></html>
