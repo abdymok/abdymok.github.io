@@ -174,26 +174,25 @@ main{min-height:100svh;display:grid;place-items:center}
   // previews temporarily take precedence without changing the orbit.
   nodes.forEach(node => {
     node.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch') showPreview(node);
+      if (event.pointerType !== 'touch') {
+        nav.classList.add('is-paused');
+        showPreview(node);
+      }
     });
     node.addEventListener('pointerleave', event => {
-      if (event.pointerType !== 'touch' && previewed === node) showPreview(null);
+      if (event.pointerType !== 'touch') {
+        if (!nav.contains(document.activeElement)) nav.classList.remove('is-paused');
+        if (previewed === node) showPreview(null);
+      }
     });
-    node.addEventListener('focus', () => showPreview(node));
+    node.addEventListener('focus', () => {
+      nav.classList.add('is-paused');
+      showPreview(node);
+    });
     node.addEventListener('blur', () => {
       if (previewed === node) showPreview(null);
+      if (!nav.contains(document.activeElement)) nav.classList.remove('is-paused');
     });
-  });
-
-  nav.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'touch') nav.classList.add('is-paused');
-  });
-  nav.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'touch' && !nav.contains(document.activeElement)) nav.classList.remove('is-paused');
-  });
-  nav.addEventListener('focusin', () => nav.classList.add('is-paused'));
-  nav.addEventListener('focusout', event => {
-    if (!nav.contains(event.relatedTarget)) nav.classList.remove('is-paused');
   });
 
   nav.addEventListener('pointerdown', event => {
