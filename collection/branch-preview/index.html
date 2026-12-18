@@ -29,7 +29,7 @@ main{min-height:100svh;display:grid;place-items:center}
 .track{position:absolute;inset:15%;border:1px solid #d4d1c9;border-radius:50%;pointer-events:none}
 .orbiting{position:absolute;inset:0;animation:orbit 240s linear infinite;will-change:transform}
 @keyframes orbit{to{transform:rotate(360deg)}}
-.orbiting.is-paused{animation-play-state:paused}
+.orbiting.is-paused,.orbiting.user-paused{animation-play-state:paused}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .node{--angle:calc(var(--i)*36deg);position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;display:grid;place-items:center;transform:rotate(var(--angle)) translateY(calc(var(--size)*-.35));border-radius:50%;color:var(--ink);text-decoration:none;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .node::before{content:"";position:absolute;inset:4px;border-radius:50%;background:transparent;z-index:-1;pointer-events:none}
@@ -38,7 +38,7 @@ main{min-height:100svh;display:grid;place-items:center}
 .node:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .node.selected .glyph,.node.north-selected .glyph,.node.previewing .glyph{transform:rotate(calc(var(--angle)*-1)) scale(1.18)}
 @media(hover:hover) and (pointer:fine){.node:hover .glyph{transform:rotate(calc(var(--angle)*-1)) scale(1.18)}}
-.hub{position:absolute;left:50%;top:50%;width:18%;height:18%;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none}
+.hub{position:absolute;left:50%;top:50%;width:18%;height:18%;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.hub::before{content:"";position:absolute;width:44px;height:44px;border-radius:50%}.hub:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .gyro{width:100%;height:100%;overflow:visible}
 .gyro ellipse{fill:none;stroke:var(--ink);stroke-width:.22;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:tilt-a 23s ease-in-out infinite alternate}
 .gyro .b{animation-name:tilt-b;animation-duration:37s;animation-delay:-11s}
@@ -89,7 +89,7 @@ main{min-height:100svh;display:grid;place-items:center}
 <a class="node" style="--i:8" href="https://abdymok.github.io/the-ladder/" data-index="8" data-name="The Ladder" aria-label="The Ladder: deaths and infrastructure."><span class="glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-ladder"></use></svg></span></a>
 <a class="node" style="--i:9" href="https://abdymok.github.io/the_black_square/" data-index="9" data-name="The Black Square" aria-label="The Black Square: every mark has a record."><span class="glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-black-square"></use></svg></span></a>
 </nav>
-<div class="hub" aria-hidden="true"><svg class="gyro" viewBox="-10 -10 20 20"><line x1="0" y1="-9.5" x2="0" y2="9.5"/><ellipse rx="9" ry="9"/><ellipse class="b" rx="9" ry="9"/><circle r="1"/></svg></div>
+<button class="hub" id="wheel-toggle" type="button" aria-label="Pause wheel rotation" aria-pressed="false"><svg class="gyro" viewBox="-10 -10 20 20" aria-hidden="true"><line x1="0" y1="-9.5" x2="0" y2="9.5"/><ellipse rx="9" ry="9"/><ellipse class="b" rx="9" ry="9"/><circle r="1"/></svg></button>
 </div>
 <div class="caption" id="caption" aria-live="off"><span class="caption-title">Collection</span><span class="caption-description" id="north-label">Balcony</span></div>
 </section></main>
@@ -100,6 +100,13 @@ main{min-height:100svh;display:grid;place-items:center}
   const nodes = [...document.querySelectorAll('.node')];
   const nav = document.querySelector('.orbiting');
   const hub = document.querySelector('.hub');
+  let userPaused = false;
+  hub.addEventListener('click', () => {
+    userPaused = !userPaused;
+    nav.classList.toggle('user-paused', userPaused);
+    hub.setAttribute('aria-pressed', String(userPaused));
+    hub.setAttribute('aria-label', userPaused ? 'Resume wheel rotation' : 'Pause wheel rotation');
+  });
   const northLabel = document.getElementById('north-label');
   const reel = document.getElementById('reel');
   const video = reel.querySelector('video');
@@ -228,7 +235,7 @@ main{min-height:100svh;display:grid;place-items:center}
   });
 
   document.addEventListener('click', event => {
-    if (!event.target.closest('.node,.reel')) resetSelection();
+    if (!event.target.closest('.node,.reel,.hub')) resetSelection();
   });
 
   function startNorthTimer() {
