@@ -8,7 +8,7 @@
 <meta property="og:title" content="collection · abdymok">
 <meta property="og:description" content="A Kyiv collection of murals, photographs, graphics, moving images, audio recordings and a dated record of damage to critical infrastructure, closing Dec. 31, 2026.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://abdymok.github.io/collection/">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://abdymok.github.io/collection/">
 <meta name="twitter:card" content="summary">
 <link rel="apple-touch-icon" href="/mural-180.png">
@@ -25,25 +25,29 @@ main{min-height:100svh;display:grid;place-items:center}
 .preview{width:min(100%,680px);display:grid;justify-items:center;gap:18px;padding:28px 0}
 .orbit{--size:min(78vw,420px);width:var(--size);height:var(--size);position:relative;isolation:isolate}
 .dial{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.north{stroke:var(--red);stroke-width:1.15;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.north-star{fill:#b9dff2;transform-box:fill-box;transform-origin:center;animation:star-twinkle 2.2s ease-in-out infinite}
 .track{position:absolute;inset:15%;border:1px solid #d4d1c9;border-radius:50%;pointer-events:none}
 .orbiting{position:absolute;inset:0;animation:orbit 240s linear infinite;will-change:transform}
 @keyframes orbit{to{transform:rotate(360deg)}}
+.orbiting.is-paused,.orbiting.user-paused{animation-play-state:paused}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .node{--angle:calc(var(--i)*36deg);position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;display:grid;place-items:center;transform:rotate(var(--angle)) translateY(calc(var(--size)*-.35));border-radius:50%;color:var(--ink);text-decoration:none;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.node::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff;z-index:-1;pointer-events:none}
-.glyph{width:26px;height:26px;display:grid;place-items:center;color:var(--ink);transform:rotate(calc(var(--angle)*-1));transition:transform .22s ease}
+.node::before{content:"";position:absolute;inset:4px;border-radius:50%;background:transparent;z-index:-1;pointer-events:none}
+.glyph{width:26px;height:26px;display:grid;place-items:center;color:var(--ink);opacity:.55;transform:rotate(calc(var(--angle)*-1));transition:transform .22s ease,opacity .22s ease}
 .glyph svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .node:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.node.selected .glyph{transform:rotate(calc(var(--angle)*-1)) scale(1.18)}
+.node.selected .glyph,.node.north-selected .glyph,.node.previewing .glyph{transform:rotate(calc(var(--angle)*-1)) scale(1.18)}
 @media(hover:hover) and (pointer:fine){.node:hover .glyph{transform:rotate(calc(var(--angle)*-1)) scale(1.18)}}
-.hub{position:absolute;left:50%;top:50%;width:18%;height:18%;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none}
+.hub{position:absolute;left:50%;top:50%;width:18%;height:18%;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.hub::before{content:"";position:absolute;width:44px;height:44px;border-radius:50%}.hub:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .gyro{width:100%;height:100%;overflow:visible}
 .gyro ellipse{fill:none;stroke:var(--ink);stroke-width:.22;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:tilt-a 23s ease-in-out infinite alternate}
 .gyro .b{animation-name:tilt-b;animation-duration:37s;animation-delay:-11s}
 .gyro line{stroke:var(--ink);stroke-width:.16;vector-effect:non-scaling-stroke}
 .gyro circle{fill:var(--yellow);stroke:var(--ink);stroke-width:.18;vector-effect:non-scaling-stroke}
+.hub.is-previewing .gyro circle{fill:var(--red)}
 @keyframes tilt-a{from{transform:scaleX(.28) rotate(-25deg)}to{transform:scaleX(1) rotate(25deg)}}
 @keyframes tilt-b{from{transform:scaleY(.28) rotate(30deg)}to{transform:scaleY(1) rotate(-30deg)}}
+@keyframes star-twinkle{0%,100%{opacity:.65;transform:scale(.82) rotate(-8deg)}50%{opacity:1;transform:scale(1.12) rotate(8deg)}}
 .caption{position:relative;min-height:44px;width:max-content;max-width:min(88vw,280px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;color:#55534e;padding:0 8px}
 .caption-title{max-width:100%;font:600 12px/1.2 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--ink);text-wrap:balance}
 .caption-description{max-width:100%;font:13px/1.3 var(--serif);color:#77736b;text-wrap:balance}
@@ -54,9 +58,10 @@ main{min-height:100svh;display:grid;place-items:center}
 .reel video{width:100%;height:100%;object-fit:cover;transform:scale(.985);transition:transform .28s cubic-bezier(.2,.7,.2,1)}
 .reel.on video{transform:scale(1)}
 @media(hover:hover){.esc-hint{display:inline}}
-@media(max-width:480px){.orbit{--size:min(88vw,340px)}.preview{gap:12px}.glyph{width:26px;height:26px}}
-@media(orientation:landscape) and (max-height:500px) and (max-width:950px){.orbit{--size:min(70.4vw,379px);transform:translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){.orbiting,.gyro ellipse,.reel video{animation:none!important;transition:none!important}.glyph{transition:none!important}}
+@media(max-width:480px) and (orientation:portrait){.orbit{--size:min(88vw,340px);transform:translateY(-15vh)}.caption{transform:translateY(-20vh)}.preview{gap:12px}.glyph{width:26px;height:26px}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:950px){.orbit{--size:min(35.2vw,189.5px);transform:translateY(-16vh)}.caption{display:none}}
+@media(min-width:951px){.orbit{transform:translateY(0vh)}}
+@media(prefers-reduced-motion:reduce){.orbiting,.gyro ellipse,.north-star,.reel video{animation:none!important;transition:none!important}.glyph{transition:none!important}}
 </style>
 <!-- sketch-layer:start -->
 <link rel="stylesheet" href="/collection/sketch-layer.css">
@@ -66,10 +71,10 @@ main{min-height:100svh;display:grid;place-items:center}
 <!-- sketch-layer:start -->
 <div class="sketch" aria-hidden="true"><div class="sketch-stage"><picture><source srcset="/collection/collection_background.webp" type="image/webp"><img class="sketch-img" src="/collection/collection_background.png" alt="" width="1743" height="902" decoding="async"></picture></div></div>
 <!-- sketch-layer:end -->
-<main><section class="preview" aria-label="Collection orbit">
+<main><h1 class="visually-hidden">Collection</h1><section class="preview" aria-label="Collection orbit">
 <div class="orbit" id="orbit">
 <svg class="dial" viewBox="0 0 100 100" aria-hidden="true">
-<line class="north" x1="50" y1=".8" x2="50" y2="4.6"/>
+<path class="north-star" d="M50 .45C50.48 1.82 51.08 2.42 52.55 2.9C51.08 3.38 50.48 3.98 50 5.35C49.52 3.98 48.92 3.38 47.45 2.9C48.92 2.42 49.52 1.82 50 .45Z"/>
 </svg>
 <div class="track" aria-hidden="true"></div>
 <nav class="orbiting" aria-label="Collection destinations">
@@ -84,9 +89,9 @@ main{min-height:100svh;display:grid;place-items:center}
 <a class="node" style="--i:8" href="https://abdymok.github.io/the-ladder/" data-index="8" data-name="The Ladder" aria-label="The Ladder: deaths and infrastructure."><span class="glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-ladder"></use></svg></span></a>
 <a class="node" style="--i:9" href="https://abdymok.github.io/the_black_square/" data-index="9" data-name="The Black Square" aria-label="The Black Square: every mark has a record."><span class="glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-black-square"></use></svg></span></a>
 </nav>
-<div class="hub" aria-hidden="true"><svg class="gyro" viewBox="-10 -10 20 20"><line x1="0" y1="-9.5" x2="0" y2="9.5"/><ellipse rx="9" ry="9"/><ellipse class="b" rx="9" ry="9"/><circle r="1"/></svg></div>
+<button class="hub" id="wheel-toggle" type="button" aria-label="Pause wheel rotation" aria-pressed="false"><svg class="gyro" viewBox="-10 -10 20 20" aria-hidden="true"><line x1="0" y1="-9.5" x2="0" y2="9.5"/><ellipse rx="9" ry="9"/><ellipse class="b" rx="9" ry="9"/><circle r="1"/></svg></button>
 </div>
-<div class="caption" id="caption" aria-live="off"><span class="caption-title">Collection</span><span class="caption-description">explore the orbit</span></div>
+<div class="caption" id="caption" aria-live="off"><span class="caption-title">Collection</span><span class="caption-description" id="north-label">Balcony</span></div>
 </section></main>
 <div class="reel" id="reel" role="dialog" aria-modal="true" aria-label="Monowheelers" aria-hidden="true"><button type="button" aria-label="Close Monowheelers video (Escape)">Close<span class="esc-hint" aria-hidden="true">ESC</span></button><video muted loop playsinline preload="none" poster="/40/evidence/monowheelers.png" data-src="/40/running/running.mp4"></video></div>
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><symbol id="ico-balcony" viewBox="0 0 48 48"><rect x="12" y="9" width="24" height="26"/><path d="M24 9V35M8 39H40"/></symbol><symbol id="ico-dnipro" viewBox="0 0 48 48"><path d="M6 14 C14 9 20 19 28 14 S38 10 42 14M6 24 C14 19 20 29 28 24 S38 20 42 24M6 34 C14 29 20 39 28 34 S38 30 42 34"/></symbol><symbol id="ico-forty" viewBox="0 0 48 48"><rect x="7" y="7" width="8" height="8"/><rect x="20" y="7" width="8" height="8"/><rect x="33" y="7" width="8" height="8"/><rect x="7" y="20" width="8" height="8"/><rect x="20" y="20" width="8" height="8"/><rect x="33" y="20" width="8" height="8"/><rect x="7" y="33" width="8" height="8"/><rect x="20" y="33" width="8" height="8"/><rect x="33" y="33" width="8" height="8"/></symbol><symbol id="ico-mural" viewBox="0 0 48 48"><path d="M7 10H41V38H7Z M7 19H41 M7 28.5H25M29 28.5H41 M20 10V19M31.5 10V19M14 19V28.5M26.5 19V28.5M21 28.5V38"/></symbol><symbol id="ico-squares" viewBox="0 0 48 48"><circle cx="24" cy="24" r="5"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="17"/></symbol><symbol id="ico-audio" viewBox="0 0 48 48"><path d="M10 30c1-10 8-18 18-18 6 0 10 4 10 9 0 4-3 7-7 7-3 0-5-2-5-5 0-2 1-3 3-4" /><path d="M8 35c4-3 8-4 12-4" opacity=".55"/></symbol><symbol id="ico-chrono" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15.5"/><circle cx="24" cy="24" r="3"/><g><path d="M20.5 6.5H27.5M20.5 13.5H27.5M21.5 7L26.5 13M26.5 7L21.5 13"/></g></symbol><symbol id="ico-wheelers" viewBox="0 0 48 48"><path d="M7 35H41" opacity=".6"/><circle cx="24" cy="25" r="13"/><circle cx="24" cy="25" r="3.5"/><path d="M24 12V7M18 7H30"/></symbol><symbol id="ico-ladder" viewBox="0 0 48 48"><path d="M14 7V41M34 7V41M14 12H34M14 20H34M14 28H34M14 36H34"/></symbol><symbol id="ico-black-square" viewBox="0 0 48 48"><rect fill="currentColor" stroke="none" x="6" y="6" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="13.5" y="6" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="21" y="6" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="28.5" y="6" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="36" y="6" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="6" y="13.5" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="13.5" y="13.5" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="21" y="13.5" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="28.5" y="13.5" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="36" y="13.5" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="6" y="21" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="13.5" y="21" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="21" y="21" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="28.5" y="21" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="36" y="21" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="6" y="28.5" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="13.5" y="28.5" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="21" y="28.5" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="28.5" y="28.5" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="36" y="28.5" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="13.5" y="36" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="21" y="36" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="28.5" y="36" width="5.5" height="5.5"/><rect fill="currentColor" stroke="none" x="36" y="36" width="5.5" height="5.5"/></symbol></svg>
@@ -94,27 +99,64 @@ main{min-height:100svh;display:grid;place-items:center}
 (() => {
   const nodes = [...document.querySelectorAll('.node')];
   const nav = document.querySelector('.orbiting');
-  const title = document.querySelector('.caption-title');
-  const description = document.querySelector('.caption-description');
+  const hub = document.querySelector('.hub');
+  let userPaused = false;
+  hub.addEventListener('click', () => {
+    userPaused = !userPaused;
+    nav.classList.toggle('user-paused', userPaused);
+    hub.setAttribute('aria-pressed', String(userPaused));
+    hub.setAttribute('aria-label', userPaused ? 'Resume wheel rotation' : 'Pause wheel rotation');
+  });
+  const northLabel = document.getElementById('north-label');
   const reel = document.getElementById('reel');
   const video = reel.querySelector('video');
   const close = reel.querySelector('button');
   const page = document.querySelector('main');
   let selected = null;
+  let previewed = null;
   let lastPointerType = '';
   let videoTrigger = null;
+  let lastNorthIndex = -1;
+  let northTimer = 0;
 
-  function show(node) {
-    title.textContent = node.dataset.name || '';
-    const label = node.getAttribute('aria-label') || '';
-    description.textContent = label.includes(':') ? label.split(':').slice(1).join(':').trim() : '';
+  function northIndex() {
+    const transform = getComputedStyle(nav).transform;
+    if (!transform || transform === 'none') return 0;
+    const matrix = new DOMMatrixReadOnly(transform);
+    const angle = Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
+    return ((Math.round(-angle / 36) % nodes.length) + nodes.length) % nodes.length;
   }
+
+  function updateNorth() {
+    if (document.hidden) return;
+    const index = northIndex();
+    if (index !== lastNorthIndex) {
+      nodes.forEach((node, i) => node.classList.toggle('north-selected', i === index));
+      lastNorthIndex = index;
+    }
+    if (!previewed && !selected) northLabel.textContent = nodes[index].dataset.name || '';
+  }
+
+  function showPreview(node) {
+    hub.classList.toggle('is-previewing', Boolean(node));
+    if (previewed && previewed !== node) previewed.classList.remove('previewing');
+    previewed = node;
+    if (node) {
+      node.classList.add('previewing');
+      northLabel.textContent = node.dataset.name || '';
+    } else {
+      updateNorth();
+    }
+  }
+
   function resetSelection() {
     if (selected) selected.classList.remove('selected');
     selected = null;
-    title.textContent = 'Collection';
-    description.textContent = 'explore the orbit';
+    if (previewed) previewed.classList.remove('previewing');
+    previewed = null;
+    updateNorth();
   }
+
   function openVideo(link) {
     videoTrigger = link;
     page.inert = true;
@@ -125,6 +167,7 @@ main{min-height:100svh;display:grid;place-items:center}
     video.play().catch(() => {});
     close.focus();
   }
+
   function closeVideo() {
     reel.classList.remove('on');
     reel.setAttribute('aria-hidden', 'true');
@@ -138,17 +181,28 @@ main{min-height:100svh;display:grid;place-items:center}
     }
   }
 
+  // The north-facing item is the resting selection; pointer and keyboard
+  // previews temporarily take precedence without changing the orbit.
   nodes.forEach(node => {
     node.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch') show(node);
-    });
-    node.addEventListener('focus', () => show(node));
-    node.addEventListener('blur', () => {
-      if (selected) show(selected);
-      else if (!nodes.some(item => item.matches(':hover'))) {
-        title.textContent = 'Collection';
-        description.textContent = 'explore the orbit';
+      if (event.pointerType !== 'touch') {
+        nav.classList.add('is-paused');
+        showPreview(node);
       }
+    });
+    node.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'touch') {
+        if (!nav.contains(document.activeElement)) nav.classList.remove('is-paused');
+        if (previewed === node) showPreview(null);
+      }
+    });
+    node.addEventListener('focus', () => {
+      nav.classList.add('is-paused');
+      showPreview(node);
+    });
+    node.addEventListener('blur', () => {
+      if (previewed === node) showPreview(null);
+      if (!nav.contains(document.activeElement)) nav.classList.remove('is-paused');
     });
   });
 
@@ -163,16 +217,13 @@ main{min-height:100svh;display:grid;place-items:center}
     const pointerType = lastPointerType;
     lastPointerType = '';
     if (!node || (pointerType !== 'touch' && pointerType !== 'pen')) return;
-    if (node === selected) {
-      show(node);
-      return;
-    }
+    if (node === selected) return; // second tap follows the link
     event.preventDefault();
     event.stopPropagation();
     if (selected) selected.classList.remove('selected');
     selected = node;
     selected.classList.add('selected');
-    show(node);
+    showPreview(node);
   }, true);
 
   nodes.filter(node => node.hasAttribute('data-reel')).forEach(node => {
@@ -184,8 +235,25 @@ main{min-height:100svh;display:grid;place-items:center}
   });
 
   document.addEventListener('click', event => {
-    if (!event.target.closest('.node,.reel')) resetSelection();
+    if (!event.target.closest('.node,.reel,.hub')) resetSelection();
   });
+
+  function startNorthTimer() {
+    if (!northTimer && !document.hidden) {
+      updateNorth();
+      northTimer = window.setInterval(updateNorth, 250);
+    }
+  }
+  function stopNorthTimer() {
+    if (northTimer) window.clearInterval(northTimer);
+    northTimer = 0;
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopNorthTimer();
+    else startNorthTimer();
+  });
+  startNorthTimer();
+
   close.addEventListener('click', closeVideo);
   reel.addEventListener('click', event => {
     if (event.target === reel) closeVideo();
