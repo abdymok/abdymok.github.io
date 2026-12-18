@@ -54,7 +54,7 @@ main{min-height:100svh;display:grid;place-items:center}
 .reel video{width:100%;height:100%;object-fit:cover;transform:scale(.985);transition:transform .28s cubic-bezier(.2,.7,.2,1)}
 .reel.on video{transform:scale(1)}
 @media(hover:hover){.esc-hint{display:inline}}
-@media(max-width:480px) and (orientation:portrait){.orbit{--size:min(88vw,340px);transform:translateY(-15vh)}.preview{gap:12px}.glyph{width:26px;height:26px}}
+@media(max-width:480px) and (orientation:portrait){.orbit{--size:min(88vw,340px);transform:translateY(-15vh)}.caption{transform:translateY(-20vh)}.preview{gap:12px}.glyph{width:26px;height:26px}}
 @media(orientation:landscape) and (max-height:500px) and (max-width:950px){.orbit{--size:min(70.4vw,379px);transform:translateY(-5px)}}
 @media(min-width:951px){.orbit{transform:translateY(0vh)}}
 @media(prefers-reduced-motion:reduce){.orbiting,.gyro ellipse,.reel video{animation:none!important;transition:none!important}.glyph{transition:none!important}}
