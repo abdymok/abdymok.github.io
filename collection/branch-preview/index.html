@@ -25,7 +25,7 @@ main{min-height:100svh;display:grid;place-items:center}
 .preview{width:min(100%,680px);display:grid;justify-items:center;gap:18px;padding:28px 0}
 .orbit{--size:min(78vw,420px);width:var(--size);height:var(--size);position:relative;isolation:isolate}
 .dial{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.north{stroke:var(--red);stroke-width:1.15;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.north-star{fill:var(--red);transform-box:fill-box;transform-origin:center;animation:star-twinkle 2.2s ease-in-out infinite}
 .track{position:absolute;inset:15%;border:1px solid #d4d1c9;border-radius:50%;pointer-events:none}
 .orbiting{position:absolute;inset:0;animation:orbit 240s linear infinite;will-change:transform}
 @keyframes orbit{to{transform:rotate(360deg)}}
@@ -44,8 +44,10 @@ main{min-height:100svh;display:grid;place-items:center}
 .gyro .b{animation-name:tilt-b;animation-duration:37s;animation-delay:-11s}
 .gyro line{stroke:var(--ink);stroke-width:.16;vector-effect:non-scaling-stroke}
 .gyro circle{fill:var(--yellow);stroke:var(--ink);stroke-width:.18;vector-effect:non-scaling-stroke}
+.hub.is-previewing .gyro circle{fill:var(--red)}
 @keyframes tilt-a{from{transform:scaleX(.28) rotate(-25deg)}to{transform:scaleX(1) rotate(25deg)}}
 @keyframes tilt-b{from{transform:scaleY(.28) rotate(30deg)}to{transform:scaleY(1) rotate(-30deg)}}
+@keyframes star-twinkle{0%,100%{opacity:.65;transform:scale(.82) rotate(-8deg)}50%{opacity:1;transform:scale(1.12) rotate(8deg)}}
 .caption{position:relative;min-height:44px;width:max-content;max-width:min(88vw,280px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;color:#55534e;padding:0 8px}
 .caption-title{max-width:100%;font:600 12px/1.2 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--ink);text-wrap:balance}
 .caption-description{max-width:100%;font:13px/1.3 var(--serif);color:#77736b;text-wrap:balance}
@@ -59,7 +61,7 @@ main{min-height:100svh;display:grid;place-items:center}
 @media(max-width:480px) and (orientation:portrait){.orbit{--size:min(88vw,340px);transform:translateY(-15vh)}.caption{transform:translateY(-20vh)}.preview{gap:12px}.glyph{width:26px;height:26px}}
 @media(orientation:landscape) and (max-height:500px) and (max-width:950px){.orbit{--size:min(35.2vw,189.5px);transform:translateY(-16vh)}.caption{display:none}}
 @media(min-width:951px){.orbit{transform:translateY(0vh)}}
-@media(prefers-reduced-motion:reduce){.orbiting,.gyro ellipse,.reel video{animation:none!important;transition:none!important}.glyph{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.orbiting,.gyro ellipse,.north-star,.reel video{animation:none!important;transition:none!important}.glyph{transition:none!important}}
 </style>
 <!-- sketch-layer:start -->
 <link rel="stylesheet" href="https://raw.githack.com/abdymok/abdymok.github.io/collection-animated-background/collection/sketch-layer.css">
@@ -72,7 +74,7 @@ main{min-height:100svh;display:grid;place-items:center}
 <main><h1 class="visually-hidden">Collection</h1><section class="preview" aria-label="Collection orbit">
 <div class="orbit" id="orbit">
 <svg class="dial" viewBox="0 0 100 100" aria-hidden="true">
-<line class="north" x1="50" y1=".8" x2="50" y2="4.6"/>
+<path class="north-star" d="M50 .45C50.48 1.82 51.08 2.42 52.55 2.9C51.08 3.38 50.48 3.98 50 5.35C49.52 3.98 48.92 3.38 47.45 2.9C48.92 2.42 49.52 1.82 50 .45Z"/>
 </svg>
 <div class="track" aria-hidden="true"></div>
 <nav class="orbiting" aria-label="Collection destinations">
@@ -97,6 +99,7 @@ main{min-height:100svh;display:grid;place-items:center}
 (() => {
   const nodes = [...document.querySelectorAll('.node')];
   const nav = document.querySelector('.orbiting');
+  const hub = document.querySelector('.hub');
   const northLabel = document.getElementById('north-label');
   const reel = document.getElementById('reel');
   const video = reel.querySelector('video');
@@ -128,6 +131,7 @@ main{min-height:100svh;display:grid;place-items:center}
   }
 
   function showPreview(node) {
+    hub.classList.toggle('is-previewing', Boolean(node));
     if (previewed && previewed !== node) previewed.classList.remove('previewing');
     previewed = node;
     if (node) {
