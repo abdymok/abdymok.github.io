@@ -54,6 +54,11 @@
 /* Wheel stays in command: sits above the layer. */
 main { position: relative; z-index: 1; }
 
+/* Desktop preview: lift the wheel itself, not the background panorama. */
+@media (min-width: 951px) {
+  .preview { transform: translateY(-20vh); }
+}
+
 /* The caption now sits over the drawing's water and grass; a soft paper-coloured
    halo keeps it readable without touching the wheel or the image. */
 .caption-title, .caption-description {
