@@ -60,7 +60,7 @@
     padding: 0;
     width: 100%;
     max-width: 34em;
-    column-width: 9.5em;
+    column-width: 11.5em;
     column-gap: 2em;
   }
 
@@ -91,6 +91,20 @@
     outline-offset: 2px;
   }
 
+  /* One small drawing per work; it turns red with the link. */
+  svg {
+    flex: none;
+    width: 1.1em; height: 1.1em;
+    margin-right: 0.6em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+  }
+  svg .f { fill: currentColor; stroke: none; }
+  a:hover svg, a:active svg, a:focus-visible svg { color: #c00; }
+  /* Keeps the last link aligned with the others. */
+  a:not(:has(svg)) { padding-left: 2.2em; }
+
   /* Larger screens: larger type, same layout. */
   @media (min-width: 900px)  { body { font-size: 1.5rem; } }
   @media (min-width: 1500px) { body { font-size: 1.75rem; } }
@@ -111,17 +125,17 @@
 <main>
   <nav aria-label="Collection">
     <ul>
-      <li><a href="https://abdymok.github.io/mural/balcony/">Balcony</a></li>
-      <li><a href="https://abdymok.github.io/40/dnipro/">Dnipro</a></li>
-      <li><a href="https://abdymok.github.io/40/mural-1-40/">Forty</a></li>
-      <li><a href="https://abdymok.github.io/mural/">The Wall</a></li>
-      <li><a href="https://abdymok.github.io/21_squares/">20 Squares</a></li>
-      <li><a href="https://abdymok.github.io/audio_archive/">Audio Archive</a></li>
-      <li><a href="https://abdymok.github.io/40/running.html">Monowheelers</a></li>
-      <li><a href="https://abdymok.github.io/40/articles/critical-infrastructure-damage.html">Chronology</a></li>
-      <li><a href="https://abdymok.github.io/interrupted/">Kyiv, Interrupted</a></li>
-      <li><a href="https://abdymok.github.io/the-ladder/">The Ladder</a></li>
-      <li><a href="https://abdymok.github.io/the_black_square/">The Black Square</a></li>
+      <li><a href="https://abdymok.github.io/mural/balcony/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7H22M2 20H22M4 7V20M8 7V20M12 7V20M16 7V20M20 7V20"/></svg>Balcony</a></li>
+      <li><a href="https://abdymok.github.io/40/dnipro/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9q2.5-3 5 0t5 0t5 0t5 0M2 16q2.5-3 5 0t5 0t5 0t5 0"/></svg>Dnipro</a></li>
+      <li><a href="https://abdymok.github.io/40/mural-1-40/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="1.2" y="4.2" width="1.6" height="1.6"/><rect class="f" x="4" y="4.2" width="1.6" height="1.6"/><rect class="f" x="6.8" y="4.2" width="1.6" height="1.6"/><rect class="f" x="9.6" y="4.2" width="1.6" height="1.6"/><rect class="f" x="12.4" y="4.2" width="1.6" height="1.6"/><rect class="f" x="15.2" y="4.2" width="1.6" height="1.6"/><rect class="f" x="18" y="4.2" width="1.6" height="1.6"/><rect class="f" x="20.8" y="4.2" width="1.6" height="1.6"/><rect class="f" x="1.2" y="7.6" width="1.6" height="1.6"/><rect class="f" x="4" y="7.6" width="1.6" height="1.6"/><rect class="f" x="6.8" y="7.6" width="1.6" height="1.6"/><rect class="f" x="9.6" y="7.6" width="1.6" height="1.6"/><rect class="f" x="12.4" y="7.6" width="1.6" height="1.6"/><rect class="f" x="15.2" y="7.6" width="1.6" height="1.6"/><rect class="f" x="18" y="7.6" width="1.6" height="1.6"/><rect class="f" x="20.8" y="7.6" width="1.6" height="1.6"/><rect class="f" x="1.2" y="11" width="1.6" height="1.6"/><rect class="f" x="4" y="11" width="1.6" height="1.6"/><rect class="f" x="6.8" y="11" width="1.6" height="1.6"/><rect class="f" x="9.6" y="11" width="1.6" height="1.6"/><rect class="f" x="12.4" y="11" width="1.6" height="1.6"/><rect class="f" x="15.2" y="11" width="1.6" height="1.6"/><rect class="f" x="18" y="11" width="1.6" height="1.6"/><rect class="f" x="20.8" y="11" width="1.6" height="1.6"/><rect class="f" x="1.2" y="14.4" width="1.6" height="1.6"/><rect class="f" x="4" y="14.4" width="1.6" height="1.6"/><rect class="f" x="6.8" y="14.4" width="1.6" height="1.6"/><rect class="f" x="9.6" y="14.4" width="1.6" height="1.6"/><rect class="f" x="12.4" y="14.4" width="1.6" height="1.6"/><rect class="f" x="15.2" y="14.4" width="1.6" height="1.6"/><rect class="f" x="18" y="14.4" width="1.6" height="1.6"/><rect class="f" x="20.8" y="14.4" width="1.6" height="1.6"/><rect class="f" x="1.2" y="17.8" width="1.6" height="1.6"/><rect class="f" x="4" y="17.8" width="1.6" height="1.6"/><rect class="f" x="6.8" y="17.8" width="1.6" height="1.6"/><rect class="f" x="9.6" y="17.8" width="1.6" height="1.6"/><rect class="f" x="12.4" y="17.8" width="1.6" height="1.6"/><rect class="f" x="15.2" y="17.8" width="1.6" height="1.6"/><rect class="f" x="18" y="17.8" width="1.6" height="1.6"/><rect class="f" x="20.8" y="17.8" width="1.6" height="1.6"/></svg>Forty</a></li>
+      <li><a href="https://abdymok.github.io/mural/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5H22V19H2ZM2 9.7H22M2 14.3H22M9 5V9.7M16 9.7V14.3M9 14.3V19"/></svg>The Wall</a></li>
+      <li><a href="https://abdymok.github.io/21_squares/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="2" y="3.5" width="2.6" height="2.6"/><rect class="f" x="6.4" y="3.5" width="2.6" height="2.6"/><rect class="f" x="10.8" y="3.5" width="2.6" height="2.6"/><rect class="f" x="15.2" y="3.5" width="2.6" height="2.6"/><rect class="f" x="19.6" y="3.5" width="2.6" height="2.6"/><rect class="f" x="2" y="7.9" width="2.6" height="2.6"/><rect class="f" x="6.4" y="7.9" width="2.6" height="2.6"/><rect class="f" x="10.8" y="7.9" width="2.6" height="2.6"/><rect class="f" x="15.2" y="7.9" width="2.6" height="2.6"/><rect class="f" x="19.6" y="7.9" width="2.6" height="2.6"/><rect class="f" x="2" y="12.3" width="2.6" height="2.6"/><rect class="f" x="6.4" y="12.3" width="2.6" height="2.6"/><rect class="f" x="10.8" y="12.3" width="2.6" height="2.6"/><rect class="f" x="15.2" y="12.3" width="2.6" height="2.6"/><rect class="f" x="19.6" y="12.3" width="2.6" height="2.6"/><rect class="f" x="2" y="16.7" width="2.6" height="2.6"/><rect class="f" x="6.4" y="16.7" width="2.6" height="2.6"/><rect class="f" x="10.8" y="16.7" width="2.6" height="2.6"/><rect class="f" x="15.2" y="16.7" width="2.6" height="2.6"/><rect class="f" x="19.6" y="16.7" width="2.6" height="2.6"/></svg>20 Squares</a></li>
+      <li><a href="https://abdymok.github.io/audio_archive/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V14M6.6 7V17M10.2 3V21M13.8 8V16M17.4 5V19M21 10V14"/></svg>Audio Archive</a></li>
+      <li><a href="https://abdymok.github.io/40/running.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Monowheelers</a></li>
+      <li><a href="https://abdymok.github.io/40/articles/critical-infrastructure-damage.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16H22M4 16V8M9 16V12M14 16V6M20 16V11"/></svg>Chronology</a></li>
+      <li><a href="https://abdymok.github.io/interrupted/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H9M15 12H22M10.500 8L9.500 16M14.500 8L13.500 16"/></svg>Kyiv, Interrupted</a></li>
+      <li><a href="https://abdymok.github.io/the-ladder/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2V22M17 2V22M7 6H17M7 10H17M7 14H17M7 18H17"/></svg>The Ladder</a></li>
+      <li><a href="https://abdymok.github.io/the_black_square/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="4" y="4" width="16" height="16"/></svg>The Black Square</a></li>
       <li><a href="https://abdymok.github.io/">abd<span class="red-y">y</span>mok</a></li>
     </ul>
   </nav>
