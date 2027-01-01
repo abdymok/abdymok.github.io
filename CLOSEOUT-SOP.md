@@ -1,6 +1,10 @@
-# 90-day record close-out SOP
+# 90-day record close-out SOP — superseded draft
 
-**Working draft · 14 December 2026**
+**Superseded · 1 January 2027 · Original working draft dated 14 December 2026**
+
+> **Status:** This document is retained as a record of the planning process, not as current instructions. The final observation period was October 1–December 31 inclusive (92 calendar days), not 90 days. The project has entered its bounded reconciliation and publication closeout. The draft schedule, proposed wording and unchecked checklist below are historical.
+>
+> For the authoritative final record, see the [Method and evidence rules](https://abdymok.github.io/40/method/), [31 December open items and closeout](https://abdymok.github.io/40/articles/open-items-2026-12-31.html), and [publication changes](https://abdymok.github.io/40/articles/changes.html).
 
 This document sets out the proposed procedure for closing the October 1–December 31, 2026 observation window. It is a working SOP and will be refined as the close-out approaches. It does not itself close the record or authorize changes to the project pages.
 
