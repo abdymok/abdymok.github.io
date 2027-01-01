@@ -25,18 +25,26 @@ jobs:
           git fetch origin '+refs/heads/*:refs/remotes/origin/*' --tags
           git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@gitlab.com/abdymok-group/abdymok-github-io.git"
 
+          if ! git ls-remote --heads gitlab >/dev/null; then
+            echo "::error::Cannot authenticate to the GitLab mirror. Check or renew the GITLAB_TOKEN repository secret with write_repository access."
+            exit 1
+          fi
+
           failed=0
           failed_refs=()
-          for ref in refs/remotes/origin/*; do
+          while IFS= read -r ref; do
             branch="${ref#refs/remotes/origin/}"
+            if [[ "$branch" == "HEAD" ]]; then
+              continue
+            fi
             if git push gitlab "$ref:refs/heads/$branch"; then
               echo "Backed up branch: $branch"
             else
-              echo "::warning::Could not update GitLab branch '$branch' (likely non-fast-forward); leaving the remote branch untouched."
+              echo "::warning::Could not update GitLab branch '$branch' (non-fast-forward or other ref error); leaving the remote branch untouched."
               failed=1
               failed_refs+=("$branch")
             fi
-          done
+          done < <(git for-each-ref --format='%(refname)' refs/remotes/origin/)
 
           if git push gitlab --tags; then
             echo "Backed up tags."
