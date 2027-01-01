@@ -24,4 +24,29 @@ jobs:
         run: |
           git fetch origin '+refs/heads/*:refs/remotes/origin/*' --tags
           git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@gitlab.com/abdymok-group/abdymok-github-io.git"
-          git push gitlab 'refs/remotes/origin/*:refs/heads/*' --tags
+
+          failed=0
+          failed_refs=()
+          for ref in refs/remotes/origin/*; do
+            branch="${ref#refs/remotes/origin/}"
+            if git push gitlab "$ref:refs/heads/$branch"; then
+              echo "Backed up branch: $branch"
+            else
+              echo "::warning::Could not update GitLab branch '$branch' (likely non-fast-forward); leaving the remote branch untouched."
+              failed=1
+              failed_refs+=("$branch")
+            fi
+          done
+
+          if git push gitlab --tags; then
+            echo "Backed up tags."
+          else
+            echo "::warning::One or more tags could not be backed up."
+            failed=1
+            failed_refs+=("tags")
+          fi
+
+          if (( failed )); then
+            echo "::error::GitLab backup incomplete. Conflicting refs: ${failed_refs[*]}"
+            exit 1
+          fi
