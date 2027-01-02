@@ -37,6 +37,10 @@ jobs:
             if [[ "$branch" == "HEAD" ]]; then
               continue
             fi
+            if [[ "$branch" == "collection-animated-background" ]]; then
+              echo "Skipping abandoned experiment branch: $branch"
+              continue
+            fi
             if git push gitlab "$ref:refs/heads/$branch"; then
               echo "Backed up branch: $branch"
             else
